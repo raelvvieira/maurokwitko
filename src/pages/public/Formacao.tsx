@@ -10,8 +10,30 @@ import {
   GraduationCap,
   HeartHandshake,
   School,
+  ArrowRight,
+  ArrowUpRight,
+  MapPin,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import abprLogo from '@/assets/formacao/abpr-logo.png';
+import lotusImg from '@/assets/formacao/lotus.jpg';
+import salaImg from '@/assets/formacao/sala.jpg';
+
+// Cores da ABPR (as mesmas do portalabpr.org)
+const ABPR_SITE = 'https://portalabpr.org';
+const PROGRAMA_PDF = 'https://maurokwitko.com.br/wp-content/uploads/2022/09/PROGRAMA-DO-CURSO.pdf';
+
+const ABPR_FATOS = [
+  { valor: '2004', label: 'ano de fundação da ABPR' },
+  { valor: '18 ou 24', label: 'meses de duração do Curso' },
+  { valor: '17', label: 'estados com ministrantes' },
+];
+
+const Eyebrow = ({ children }: { children: React.ReactNode }) => (
+  <span className="inline-block text-[11px] font-semibold tracking-[0.24em] text-[#7a5796] uppercase mb-4">
+    {children}
+  </span>
+);
 
 const WhatsAppIcon = ({ className = 'w-6 h-6' }: { className?: string }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -90,62 +112,131 @@ const CRITERIOS = [
   { icon: School, titulo: 'Profissional da Educação', desc: 'Professores, pedagogos, psicopedagogos etc.' },
 ];
 
-const TURMAS = [
-  { local: 'Rio de Janeiro', data: 'Junho 2026', link: 'https://chat.whatsapp.com/D2yhIa0pwqU789zytvfYKC' },
-  { local: 'Porto Alegre', data: 'Junho 2026', link: 'https://chat.whatsapp.com/Cx0Z343wotY9FQrhKeBnXB' },
-];
 
 const Formacao = () => {
   const { t } = useTranslation();
   return (
-    <div className="bg-background">
+    <div className="bg-white text-[#11212d]">
       {/* Hero */}
-      <section className="pt-32 pb-16 md:pt-40 md:pb-24 px-5 md:px-6">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+      <section className="relative overflow-hidden pt-28 md:pt-36 pb-16 md:pb-24 px-5 md:px-6">
+        <img src={lotusImg} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-white/30" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-white" />
+
+        <div className="relative max-w-7xl mx-auto grid lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 items-center">
           <motion.div {...fadeUp}>
-            <span className="inline-block text-xs font-semibold tracking-[0.2em] text-primary uppercase mb-4">
-              {t('formacao.eyebrow')}
-            </span>
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-[1.05] mb-6">
-              {t('formacao.titleStart')}<span className="text-primary">{t('formacao.titleAccent')}</span>
+            {/* Assinatura: ABPR + Dr. Mauro */}
+            <div className="inline-flex items-center gap-3 rounded-full bg-white/90 backdrop-blur pl-2 pr-5 py-2 ring-1 ring-[#a27fb9]/40 shadow-sm mb-8">
+              <img src={abprLogo} alt="ABPR — Associação Brasileira de Psicoterapia Reencarnacionista" className="w-12 h-12" />
+              <span className="text-left leading-tight">
+                <span className="block text-[10px] font-semibold tracking-[0.2em] uppercase text-[#7a5796]">Realização ABPR</span>
+                <span className="block text-sm font-medium text-[#11212d]/80">com Dr. Mauro Kwitko, fundador</span>
+              </span>
+            </div>
+
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.05] mb-6 [overflow-wrap:normal] [word-break:normal] [hyphens:none]">
+              {t('formacao.titleStart')}
+              <span className="text-[#7a5796]">{t('formacao.titleAccent')}</span>
             </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              {t('formacao.desc')}
-            </p>
+            <p className="text-lg text-[#11212d]/70 leading-relaxed max-w-xl mb-9">{t('formacao.desc')}</p>
+
+            <div className="flex flex-col sm:flex-row gap-3">
+              <a
+                href="#turmas"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-[#7a5796] text-white font-semibold hover:bg-[#684a81] transition-colors shadow-lg shadow-[#7a5796]/25"
+              >
+                Ver novas turmas <ArrowRight className="w-4 h-4" />
+              </a>
+              <a
+                href={PROGRAMA_PDF}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white/90 text-[#11212d] font-semibold ring-1 ring-[#11212d]/15 hover:ring-[#7a5796] transition-all"
+              >
+                <Download className="w-4 h-4" /> Programa do Curso
+              </a>
+            </div>
           </motion.div>
-          <motion.div {...fadeUp} className="rounded-3xl overflow-hidden shadow-2xl aspect-[3/4] max-w-md mx-auto md:max-w-none w-full bg-muted">
+
+          <motion.div {...fadeUp} className="relative max-w-sm mx-auto lg:max-w-none w-full">
+            <div className="rounded-[2rem] overflow-hidden shadow-2xl aspect-[4/5] bg-[#f4f0f7] ring-1 ring-white">
+              <img
+                src="https://i.ibb.co/bjyq508N/DR-MAURO-CURSO-DE-FORMA-O.jpg"
+                alt="Dr. Mauro Kwitko ministrando o Curso de Formação"
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
             <img
-              src="https://i.ibb.co/bjyq508N/DR-MAURO-CURSO-DE-FORMA-O.jpg"
-              alt="Dr. Mauro Kwitko ministrando o Curso de Formação"
-              className="w-full h-full object-cover object-top"
+              src={abprLogo}
+              alt=""
+              aria-hidden="true"
+              className="absolute -bottom-6 -left-6 w-28 h-28 md:w-36 md:h-36 drop-shadow-xl"
             />
           </motion.div>
         </div>
       </section>
 
-      {/* O que é */}
-      <section className="py-16 md:py-24 px-5 md:px-6 bg-secondary/30">
-        <div className="max-w-4xl mx-auto">
+      {/* A ABPR */}
+      <section className="py-16 md:py-24 px-5 md:px-6">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <motion.div {...fadeUp} className="rounded-[2rem] overflow-hidden aspect-[4/3] bg-[#f4f0f7] shadow-xl">
+            <img
+              src="https://i.ibb.co/ksCJ5Jbw/ENCONTRO-NACIONAL-DA-ABPR.jpg"
+              alt="Encontro Nacional da ABPR"
+              className="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </motion.div>
           <motion.div {...fadeUp}>
-            <span className="inline-block text-xs font-semibold tracking-[0.2em] text-primary uppercase mb-3">
-              {t('formacao.whatEyebrow')}
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-6">
-              {t('formacao.whatTitle')}
-            </h2>
-            <p className="text-base md:text-lg text-foreground/80 leading-relaxed mb-8">
-              {t('formacao.whatDesc')}
-            </p>
-            <ul className="space-y-3">
-              {PILARES.map((p) => (
-                <li key={p} className="flex gap-3 items-start">
-                  <span className="mt-1 w-5 h-5 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                    <Check className="w-3 h-3" />
-                  </span>
-                  <span className="text-base text-foreground/80">{p}</span>
+            <Eyebrow>Quem realiza o Curso</Eyebrow>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-6">{t('quemSouEu.abprTitle')}</h2>
+            <div className="space-y-4 text-base md:text-lg text-[#11212d]/75 leading-relaxed">
+              <p>{t('quemSouEu.abprP1')}</p>
+              <p>{t('quemSouEu.abprP2')}</p>
+              <p>
+                O Dr. Mauro Kwitko é Fundador, Patrono e Diretor de Ensino da ABPR. As turmas do Curso de Formação são
+                da ABPR e conduzidas pelos seus Ministrantes.
+              </p>
+            </div>
+            <dl className="grid grid-cols-3 gap-4 mt-9 pt-8 border-t border-[#11212d]/10">
+              {ABPR_FATOS.map((f) => (
+                <div key={f.label}>
+                  <dt className="sr-only">{f.label}</dt>
+                  <dd className="text-2xl md:text-3xl font-bold text-[#7a5796]">{f.valor}</dd>
+                  <dd className="text-xs md:text-sm text-[#11212d]/60 mt-1 leading-snug">{f.label}</dd>
+                </div>
+              ))}
+            </dl>
+            <a
+              href={ABPR_SITE}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 mt-8 text-sm font-semibold text-[#7a5796] hover:text-[#684a81]"
+            >
+              Conhecer a ABPR <ArrowUpRight className="w-4 h-4" />
+            </a>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* O que é / objetivo */}
+      <section className="py-16 md:py-24 px-5 md:px-6 bg-[#f7f4fa]">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <motion.div {...fadeUp}>
+            <Eyebrow>{t('formacao.whatEyebrow')}</Eyebrow>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-6">{t('formacao.whatTitle')}</h2>
+            <p className="text-base md:text-lg text-[#11212d]/75 leading-relaxed mb-8">{t('formacao.whatDesc')}</p>
+            <ul className="divide-y divide-[#11212d]/10 border-y border-[#11212d]/10">
+              {PILARES.map((p, i) => (
+                <li key={p} className="flex gap-4 items-baseline py-3.5">
+                  <span className="text-xs font-semibold text-[#a27fb9] tabular-nums">0{i + 1}</span>
+                  <span className="text-base text-[#11212d]/85">{p}</span>
                 </li>
               ))}
             </ul>
+          </motion.div>
+          <motion.div {...fadeUp} className="rounded-[2rem] overflow-hidden aspect-[4/3] lg:aspect-[4/5] shadow-xl bg-white">
+            <img src={salaImg} alt="Sala preparada para uma aula em grupo" className="w-full h-full object-cover" loading="lazy" />
           </motion.div>
         </div>
       </section>
@@ -153,13 +244,19 @@ const Formacao = () => {
       {/* Conteúdo do Curso */}
       <section className="py-16 md:py-24 px-5 md:px-6">
         <div className="max-w-7xl mx-auto">
-          <motion.div {...fadeUp} className="text-center mb-12">
-            <span className="inline-block text-xs font-semibold tracking-[0.2em] text-primary uppercase mb-3">
-              {t('formacao.contentEyebrow')}
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-              {t('formacao.contentTitle')}
-            </h2>
+          <motion.div {...fadeUp} className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+            <div>
+              <Eyebrow>{t('formacao.contentEyebrow')}</Eyebrow>
+              <h2 className="text-3xl md:text-4xl font-bold tracking-tight">{t('formacao.contentTitle')}</h2>
+            </div>
+            <a
+              href={PROGRAMA_PDF}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#11212d] text-white text-sm font-semibold hover:bg-[#1c3345] transition-colors self-start md:self-auto"
+            >
+              <Download className="w-4 h-4" /> {t('formacao.downloadProgram')}
+            </a>
           </motion.div>
           <div className="grid md:grid-cols-3 gap-6">
             {MODULOS.map((m, i) => (
@@ -167,22 +264,27 @@ const Formacao = () => {
                 key={m.label}
                 {...fadeUp}
                 transition={{ ...fadeUp.transition, delay: i * 0.1 }}
-                className="rounded-2xl border border-border/60 bg-card overflow-hidden hover:shadow-xl transition-shadow"
+                className="group rounded-3xl bg-white ring-1 ring-[#11212d]/10 overflow-hidden hover:ring-[#a27fb9] hover:shadow-xl transition-all"
               >
-                <div className="aspect-[16/10] overflow-hidden bg-muted">
-                  <img src={m.img} alt={m.label} className="w-full h-full object-cover" />
+                <div className="aspect-[16/10] overflow-hidden bg-[#f4f0f7]">
+                  <img
+                    src={m.img}
+                    alt={m.label}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    loading="lazy"
+                  />
                 </div>
-                <div className="p-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                <div className="p-7">
+                  <div className="flex items-center gap-3 mb-5">
+                    <div className="w-10 h-10 rounded-full bg-[#a27fb9]/15 text-[#7a5796] flex items-center justify-center">
                       <m.icon className="w-5 h-5" />
                     </div>
                     <h3 className="text-lg font-bold">{m.label}</h3>
                   </div>
-                  <ul className="space-y-2">
+                  <ul className="space-y-2.5">
                     {m.items.map((it) => (
-                      <li key={it} className="flex gap-2 items-start text-sm text-foreground/75">
-                        <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                      <li key={it} className="flex gap-2.5 items-start text-sm text-[#11212d]/75">
+                        <Check className="w-4 h-4 text-[#a27fb9] shrink-0 mt-0.5" />
                         <span>{it}</span>
                       </li>
                     ))}
@@ -191,121 +293,73 @@ const Formacao = () => {
               </motion.div>
             ))}
           </div>
-
-          <motion.div {...fadeUp} className="mt-12 text-center">
-            <a
-              href="https://maurokwitko.com.br/wp-content/uploads/2022/09/PROGRAMA-DO-CURSO.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-all shadow-lg hover:shadow-xl"
-            >
-              <Download className="w-4 h-4" /> {t('formacao.downloadProgram')}
-            </a>
-          </motion.div>
         </div>
       </section>
 
       {/* Critérios */}
-      <section className="py-16 md:py-24 px-5 md:px-6 bg-secondary/30">
+      <section className="py-16 md:py-24 px-5 md:px-6 bg-[#11212d] text-white">
         <div className="max-w-7xl mx-auto">
           <motion.div {...fadeUp} className="max-w-3xl mb-12">
-            <span className="inline-block text-xs font-semibold tracking-[0.2em] text-primary uppercase mb-3">
+            <span className="inline-block text-[11px] font-semibold tracking-[0.24em] text-[#c9b3d9] uppercase mb-4">
               {t('formacao.criteriaEyebrow')}
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">
-              {t('formacao.criteriaTitle')}
-            </h2>
-            <p className="text-base text-muted-foreground leading-relaxed">
-              {t('formacao.criteriaDesc')}
-            </p>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">{t('formacao.criteriaTitle')}</h2>
+            <p className="text-base text-white/70 leading-relaxed">{t('formacao.criteriaDesc')}</p>
           </motion.div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/10 rounded-3xl overflow-hidden">
             {CRITERIOS.map((c, i) => (
               <motion.div
                 key={c.titulo}
                 {...fadeUp}
                 transition={{ ...fadeUp.transition, delay: i * 0.06 }}
-                className="rounded-2xl border border-border/60 bg-card p-6 hover:shadow-lg hover:border-primary/40 transition-all"
+                className="bg-[#11212d] p-7 hover:bg-[#172b3a] transition-colors"
               >
-                <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-4">
-                  <c.icon className="w-6 h-6" />
-                </div>
+                <c.icon className="w-6 h-6 text-[#c9b3d9] mb-5" />
                 <h3 className="font-semibold text-base mb-2">{c.titulo}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{c.desc}</p>
+                <p className="text-sm text-white/65 leading-relaxed">{c.desc}</p>
               </motion.div>
             ))}
+            <div className="bg-[#11212d] p-7 hidden lg:flex items-center justify-center">
+              <img src={abprLogo} alt="" aria-hidden="true" className="w-24 h-24 opacity-90" />
+            </div>
           </div>
         </div>
       </section>
 
       {/* Novas Turmas por cidade */}
-      <section className="py-16 md:py-24 px-5 md:px-6">
+      <section id="turmas" className="py-16 md:py-24 px-5 md:px-6 scroll-mt-24">
         <div className="max-w-5xl mx-auto">
-          <motion.div {...fadeUp} className="text-center mb-10">
-            <span className="inline-block text-xs font-semibold tracking-[0.2em] text-primary uppercase mb-3">
-              Novas Turmas
-            </span>
+          <motion.div {...fadeUp} className="text-center mb-12">
+            <img src={abprLogo} alt="ABPR" className="w-20 h-20 mx-auto mb-6" />
+            <Eyebrow>Novas Turmas da ABPR</Eyebrow>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">
-              Curso de Formação em 6 cidades
+              Curso de Formação em {NOVAS_TURMAS.length} cidades
             </h2>
-            <p className="text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              Novas turmas serão ministradas por Ministrantes da ABPR. Entre no grupo de WhatsApp da sua cidade para receber as informações.
+            <p className="text-base text-[#11212d]/65 leading-relaxed max-w-2xl mx-auto">
+              Novas turmas serão ministradas por Ministrantes da ABPR. Entre no grupo de WhatsApp da sua cidade para
+              receber as informações, sem compromisso.
             </p>
           </motion.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {NOVAS_TURMAS.map((t2) => (
-              <a
+            {NOVAS_TURMAS.map((t2, i) => (
+              <motion.a
                 key={t2.cidade}
                 href={t2.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between gap-3 rounded-2xl bg-[#25D366] text-white px-6 py-5 font-semibold text-lg shadow-md hover:shadow-xl hover:brightness-95 transition-all"
-              >
-                <span>{t2.cidade}</span>
-                <WhatsAppIcon className="w-6 h-6 shrink-0" />
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Turmas */}
-      <section className="py-20 md:py-28 px-5 md:px-6">
-        <div className="max-w-5xl mx-auto">
-          <motion.div {...fadeUp} className="text-center mb-12">
-            <span className="inline-block text-xs font-semibold tracking-[0.2em] text-primary uppercase mb-3">
-              {t('formacao.groupsEyebrow')}
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">
-              {t('formacao.groupsTitle')}
-            </h2>
-            <p className="text-base text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-              {t('formacao.groupsDesc')}
-            </p>
-          </motion.div>
-          <div className="grid sm:grid-cols-2 gap-4">
-            {TURMAS.map((turma, i) => (
-              <motion.a
-                key={turma.local}
-                href={turma.link}
-                target="_blank"
-                rel="noopener noreferrer"
                 {...fadeUp}
-                transition={{ ...fadeUp.transition, delay: i * 0.06 }}
-                className="group flex items-center justify-between gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-6 hover:border-emerald-500 hover:shadow-lg hover:bg-emerald-100/70 transition-all"
+                transition={{ ...fadeUp.transition, delay: i * 0.05 }}
+                className="group flex items-center justify-between gap-3 rounded-2xl bg-white ring-1 ring-[#11212d]/10 px-6 py-5 hover:ring-[#a27fb9] hover:shadow-lg transition-all"
               >
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-sm">
-                    <WhatsAppIcon className="w-6 h-6" />
-                  </div>
-                  <div className="text-left">
-                    <p className="font-semibold text-base text-emerald-950">{t('formacao.classOf')} {turma.local}</p>
-                    <p className="text-sm text-emerald-800/80">{turma.data}</p>
-                    <p className="text-[11px] text-emerald-700 mt-0.5">{t('formacao.joinWhats')}</p>
-                  </div>
-                </div>
-                <span className="text-sm font-medium text-emerald-700 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
-                  {t('formacao.enter')}
+                <span className="flex items-center gap-3 min-w-0">
+                  <MapPin className="w-4 h-4 text-[#a27fb9] shrink-0" />
+                  <span className="min-w-0">
+                    <span className="block font-semibold text-lg truncate">{t2.cidade}</span>
+                    <span className="block text-xs text-[#11212d]/55">{t('formacao.joinWhats')}</span>
+                  </span>
+                </span>
+                <span className="w-11 h-11 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                  <WhatsAppIcon className="w-5 h-5" />
                 </span>
               </motion.a>
             ))}

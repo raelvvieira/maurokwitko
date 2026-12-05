@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, ShoppingCart, Gift, Tag, Sparkles, BookOpen, Video, CalendarDays } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { BOOKS } from '@/data/books';
+import { NATAL, besouroLink, isNatalBook } from '@/data/natal';
 import { useEbooks } from '@/hooks/useSupabaseData';
 import Marquee from '@/components/public/Marquee';
 import ExpandableSynopsis from '@/components/public/ExpandableSynopsis';
@@ -47,7 +48,7 @@ const LivroDetalhe = () => {
     synopsis = t(`books.${book.slug}.synopsis`, { defaultValue: book.synopsis || '' });
     videoUrl = book.videoUrl;
     preco = book.price;
-    comprarLink = book.link;
+    comprarLink = isNatalBook(book.slug) ? besouroLink(book) : book.link;
     coverScale = book.coverScale;
   } else {
     const ebook = ebooks.find((e) => e.id === id);
@@ -206,6 +207,13 @@ const LivroDetalhe = () => {
                   >
                     <ShoppingCart className="w-5 h-5" /> {t('livroDetalhe.buy')}
                   </a>
+                  {id && isNatalBook(id) && (
+                    <p className="text-center text-sm font-semibold text-amber-800 bg-amber-50 border border-amber-300 rounded-xl px-4 py-2">
+                      🎄 {t('natal.detailNotice', { defaultValue: 'Campanha de Natal: use o cupom' })}{' '}
+                      <span className="font-mono tracking-wider">{NATAL.coupon}</span>{' '}
+                      {t('natal.detailNotice2', { defaultValue: 'e ganhe 20% de desconto na BesouroBox' })}
+                    </p>
+                  )}
                   <motion.div
                     animate={{ scale: [1, 1.03, 1] }}
                     transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}

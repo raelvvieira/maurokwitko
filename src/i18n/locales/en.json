@@ -214,10 +214,22 @@
       "title": "Who is Dr. Mauro Kwitko",
       "desc": "Psychotherapist, writer and researcher with over 40 years dedicated to Reincarnationist Psychotherapy and inner reform.",
       "stats": [
-        { "value": "40+", "label": "Years of experience" },
-        { "value": "30+", "label": "Books published" },
-        { "value": "100k+", "label": "Students and readers" },
-        { "value": "Reference", "label": "national and international" }
+        {
+          "value": "40+",
+          "label": "Years of experience"
+        },
+        {
+          "value": "30+",
+          "label": "Books published"
+        },
+        {
+          "value": "100k+",
+          "label": "Students and readers"
+        },
+        {
+          "value": "Reference",
+          "label": "national and international"
+        }
       ]
     },
     "testimonials": {
@@ -1048,5 +1060,20 @@
       "4. As people with Phobia recognize that their fears are irrational, they often feel ashamed or embarrassed about their symptoms: When the symptoms started, they didn't think they were \"irrational\" or \"exaggerated\"; it was non-reincarnationist professionals who told them or insinuated that it was \"all in their head,\" \"that it was nothing,\" or that they were \"irrational discharges of their neurotransmitters\"; it was their friends and family who thought and still think that, and they, then, began to feel ashamed and embarrassed for feeling this \"irrational,\" \"causeless,\" \"out of proportion\" fear. I have never had a Phobia, but I have been treating people with Phobia for many years and I know how unpleasant it is to have a terrible fear of entering an elevator, of leaving home, of being in a high place, in an open place, in front of animals, and being seen as an exaggerator, a manipulator, a sick person who has this fear for no reason, being treated as a psychiatric case. No one understands them, not even themselves. Anyone who comes to my office with a Phobia, I tell them that we should look within their Unconscious for the situation that originated their fear, whether from a past life, or from the womb, or from the first years of life, but I never tell them that their fear is irrational, is disproportionate, because I know that their fear is rational and proportional to the intensity of what they felt in the original situation.",
       "(extracted from the book \"Treating Phobia, Panic and Depression with Past Life Regression Therapy\" – Mauro Kwitko – Besourobox Edições)"
     ]
+  },
+  "natal": {
+    "aria": "Christmas campaign",
+    "eyebrow": "Christmas campaign",
+    "title": "on Dr. Mauro's books",
+    "subtitle": "Give a gift to someone you love (or to yourself) this Christmas. Click a book, go to BesouroBox and use the coupon at checkout.",
+    "copyAria": "Copy discount coupon",
+    "couponLabel": "Coupon",
+    "copied": "Copied!",
+    "copy": "Copy",
+    "cta": "See all books",
+    "howTo": "Paste the coupon in the BesouroBox cart to get the discount.",
+    "buy": "Buy at BesouroBox",
+    "detailNotice": "Christmas campaign: use coupon",
+    "detailNotice2": "and get 20% off at BesouroBox"
   }
 }

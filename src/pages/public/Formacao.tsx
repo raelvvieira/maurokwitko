@@ -166,12 +166,6 @@ const Formacao = () => {
                 className="w-full h-full object-cover object-top"
               />
             </div>
-            <img
-              src={abprLogo}
-              alt=""
-              aria-hidden="true"
-              className="absolute -bottom-6 -left-6 w-28 h-28 md:w-36 md:h-36 drop-shadow-xl"
-            />
           </motion.div>
         </div>
       </section>
@@ -319,9 +313,7 @@ const Formacao = () => {
                 <p className="text-sm text-white/65 leading-relaxed">{c.desc}</p>
               </motion.div>
             ))}
-            <div className="bg-[#11212d] p-7 hidden lg:flex items-center justify-center">
-              <img src={abprLogo} alt="" aria-hidden="true" className="w-24 h-24 opacity-90" />
-            </div>
+            <div className="bg-[#11212d] hidden lg:block" aria-hidden="true" />
           </div>
         </div>
       </section>
@@ -330,7 +322,6 @@ const Formacao = () => {
       <section id="turmas" className="py-16 md:py-24 px-5 md:px-6 scroll-mt-24">
         <div className="max-w-5xl mx-auto">
           <motion.div {...fadeUp} className="text-center mb-12">
-            <img src={abprLogo} alt="ABPR" className="w-20 h-20 mx-auto mb-6" />
             <Eyebrow>Novas Turmas da ABPR</Eyebrow>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">
               Curso de Formação em {NOVAS_TURMAS.length} cidades

@@ -152,14 +152,38 @@
       "title": "Aqui você vai aprender sobre",
       "subtitle": "Conhecimentos desenvolvidos ao longo de décadas de estudo.",
       "items": [
-        { "title": "O Mapa do Ego", "desc": "Entenda como sua personalidade influencia seus pensamentos, emoções e escolhas." },
-        { "title": "Personalidade Congênita", "desc": "Descubra características, tendências e desafios que fazem parte da sua jornada evolutiva." },
-        { "title": "Reforma Íntima", "desc": "Aprenda a identificar padrões repetitivos e de medo, culpa e sofrimento que impedem uma transformação verdadeira." },
-        { "title": "Investigação do Inconsciente", "desc": "Compreenda a origem de medos, conflitos e sofrimentos que parecem não ter explicação." },
-        { "title": "Relações Kármicas", "desc": "Entenda os vínculos que continuam e os aprendizados presentes em cada relacionamento." },
-        { "title": "Projeto Reencarnatório", "desc": "Descubra como enxergar sua vida sob a ótica do projeto evolutivo da Psicoterapia Reencarnacionista." },
-        { "title": "Ansiedade e Sofrimento", "desc": "Compreenda os desafios emocionais através da Psicoterapia Reencarnacionista." },
-        { "title": "A Morte Não Existe", "desc": "Reflexões profundas sobre a continuidade da vida, consciência e evolução espiritual." }
+        {
+          "title": "O Mapa do Ego",
+          "desc": "Entenda como sua personalidade influencia seus pensamentos, emoções e escolhas."
+        },
+        {
+          "title": "Personalidade Congênita",
+          "desc": "Descubra características, tendências e desafios que fazem parte da sua jornada evolutiva."
+        },
+        {
+          "title": "Reforma Íntima",
+          "desc": "Aprenda a identificar padrões repetitivos e de medo, culpa e sofrimento que impedem uma transformação verdadeira."
+        },
+        {
+          "title": "Investigação do Inconsciente",
+          "desc": "Compreenda a origem de medos, conflitos e sofrimentos que parecem não ter explicação."
+        },
+        {
+          "title": "Relações Kármicas",
+          "desc": "Entenda os vínculos que continuam e os aprendizados presentes em cada relacionamento."
+        },
+        {
+          "title": "Projeto Reencarnatório",
+          "desc": "Descubra como enxergar sua vida sob a ótica do projeto evolutivo da Psicoterapia Reencarnacionista."
+        },
+        {
+          "title": "Ansiedade e Sofrimento",
+          "desc": "Compreenda os desafios emocionais através da Psicoterapia Reencarnacionista."
+        },
+        {
+          "title": "A Morte Não Existe",
+          "desc": "Reflexões profundas sobre a continuidade da vida, consciência e evolução espiritual."
+        }
       ]
     },
     "biblioteca": {
@@ -167,53 +191,116 @@
       "desc": "Décadas de conhecimento organizadas para você estudar quando e onde quiser. Livros digitais, materiais de apoio, conteúdos exclusivos e novos materiais adicionados regularmente.",
       "cta": "Ver biblioteca completa",
       "grid": [
-        { "title": "Livros Digitais" },
-        { "title": "E-books" },
-        { "title": "Apostilas" },
-        { "title": "Materiais de Estudo" },
-        { "title": "Conteúdos Especiais" },
-        { "title": "Novos Lançamentos" }
+        {
+          "title": "Livros Digitais"
+        },
+        {
+          "title": "E-books"
+        },
+        {
+          "title": "Apostilas"
+        },
+        {
+          "title": "Materiais de Estudo"
+        },
+        {
+          "title": "Conteúdos Especiais"
+        },
+        {
+          "title": "Novos Lançamentos"
+        }
       ]
     },
     "community": {
       "title": "Uma comunidade para quem busca evoluir através do conhecimento",
       "desc": "Você não precisa estudar sozinho. Participe de um grupo exclusivo onde todos compartilham dos mesmos objetivos.",
       "items": [
-        { "title": "Troca de experiências" },
-        { "title": "Networking" },
-        { "title": "Discussões" },
-        { "title": "Novidades" },
-        { "title": "Aprendizados" },
-        { "title": "Reflexões" }
+        {
+          "title": "Troca de experiências"
+        },
+        {
+          "title": "Networking"
+        },
+        {
+          "title": "Discussões"
+        },
+        {
+          "title": "Novidades"
+        },
+        {
+          "title": "Aprendizados"
+        },
+        {
+          "title": "Reflexões"
+        }
       ]
     },
     "extras": {
       "title": "Leve também",
       "items": [
-        { "title": "Hinários", "desc": "Coletâneas completas de hinos para meditação e reflexão." },
-        { "title": "Lives Exclusivas", "desc": "Encontros ao vivo com Dr. Mauro e convidados especiais." },
-        { "title": "Materiais Complementares", "desc": "Apostilas, PDFs e materiais de apoio para cada curso." },
-        { "title": "Benefícios Exclusivos", "desc": "Descontos em livros físicos, acesso antecipado e muito mais." }
+        {
+          "title": "Hinários",
+          "desc": "Coletâneas completas de hinos para meditação e reflexão."
+        },
+        {
+          "title": "Lives Exclusivas",
+          "desc": "Encontros ao vivo com Dr. Mauro e convidados especiais."
+        },
+        {
+          "title": "Materiais Complementares",
+          "desc": "Apostilas, PDFs e materiais de apoio para cada curso."
+        },
+        {
+          "title": "Benefícios Exclusivos",
+          "desc": "Descontos em livros físicos, acesso antecipado e muito mais."
+        }
       ]
     },
     "bio": {
       "title": "Quem é Dr. Mauro Kwitko",
       "desc": "Psiquiatra, psicoterapeuta, escritor e criador da Psicoterapia Reencarnacionista. Há mais de quatro décadas dedica sua vida ao estudo da consciência, do desenvolvimento dos processos de evolução da alma.",
       "stats": [
-        { "value": "40+", "label": "Anos de experiência" },
-        { "value": "30+", "label": "Livros publicados" },
-        { "value": "Milhares", "label": "de alunos e leitores" },
-        { "value": "Referência", "label": "nacional e internacional" }
+        {
+          "value": "40+",
+          "label": "Anos de experiência"
+        },
+        {
+          "value": "30+",
+          "label": "Livros publicados"
+        },
+        {
+          "value": "Milhares",
+          "label": "de alunos e leitores"
+        },
+        {
+          "value": "Referência",
+          "label": "nacional e internacional"
+        }
       ]
     },
     "ancoragem": {
       "title": "Quanto custaria acessar tudo isso separadamente?",
       "items": [
-        { "label": "Curso Reforma Íntima", "value": "R$ 697" },
-        { "label": "Biblioteca Digital", "value": "R$ 497" },
-        { "label": "Comunidade Exclusiva", "value": "R$ 297" },
-        { "label": "Hinários", "value": "R$ 197" },
-        { "label": "Lives e Conteúdos Extras", "value": "R$ 397" }
+        {
+          "label": "Curso Reforma Íntima",
+          "value": "R$ 697"
+        },
+        {
+          "label": "Biblioteca Digital",
+          "value": "R$ 497"
+        },
+        {
+          "label": "Comunidade Exclusiva",
+          "value": "R$ 297"
+        },
+        {
+          "label": "Hinários",
+          "value": "R$ 197"
+        },
+        {
+          "label": "Lives e Conteúdos Extras",
+          "value": "R$ 397"
+        }
       ],
       "totalLabel": "Valor total estimado",
       "totalValue": "R$ 2.085",
@@ -256,10 +343,22 @@
     "faq": {
       "title": "Perguntas Frequentes",
       "items": [
-        { "q": "Preciso ter conhecimento prévio?", "a": "Não. O Clube foi pensado para atender tanto iniciantes quanto pessoas com experiência em psicoterapia e espiritualidade." },
-        { "q": "O acesso é imediato?", "a": "Sim. Após a assinatura, você recebe acesso imediato a todo o conteúdo da plataforma." },
-        { "q": "Posso cancelar quando quiser?", "a": "Sim. A assinatura é mensal e pode ser cancelada a qualquer momento, sem multas ou burocracia." },
-        { "q": "Novos conteúdos são adicionados?", "a": "Sim. Novos materiais, aulas e conteúdos são adicionados regularmente ao acervo do Clube." }
+        {
+          "q": "Preciso ter conhecimento prévio?",
+          "a": "Não. O Clube foi pensado para atender tanto iniciantes quanto pessoas com experiência em psicoterapia e espiritualidade."
+        },
+        {
+          "q": "O acesso é imediato?",
+          "a": "Sim. Após a assinatura, você recebe acesso imediato a todo o conteúdo da plataforma."
+        },
+        {
+          "q": "Posso cancelar quando quiser?",
+          "a": "Sim. A assinatura é mensal e pode ser cancelada a qualquer momento, sem multas ou burocracia."
+        },
+        {
+          "q": "Novos conteúdos são adicionados?",
+          "a": "Sim. Novos materiais, aulas e conteúdos são adicionados regularmente ao acervo do Clube."
+        }
       ]
     },
     "ctaFinal": {
@@ -1006,5 +1105,20 @@
       "4. Como as pessoas que têm Fobia reconhecem que seus medos são irracionais, elas frequentemente se sentem envergonhadas ou embaraçadas sobre seus sintomas: Quando começaram os sintomas, elas não pensaram que eles eram \"irracionais\" ou \"exagerados\", foram os profissionais não-reencarnacionistas que lhes disseram ou insinuaram que era \"coisa da sua cabeça\", \"que não era nada\" ou que eram \"descargas irracionais de seus neurotransmissores\", foram seus amigos e familiares que pensaram e ainda pensam isso e elas, então, foram sentindo-se envergonhadas e embaraçadas por sentirem esse medo \"irracional\", \"sem causa\", \"fora de proporção\". Eu nunca tive Fobia, mas atendo pessoas com Fobia há muitos anos e sei como é desagradável ter um medo terrível de entrar em um elevador, de sair de casa, de estar em um lugar alto, em um lugar aberto, diante de animais, e ser olhado como um exagerado, um manipulador, um doente que tem esse medo sem motivo, ser tratado como um caso psiquiátrico. Ninguém o entende, nem ele mesmo. Qualquer pessoa que chegar no meu consultório com uma Fobia, eu lhe digo que devemos procurar dentro do seu Inconsciente a situação que originou seu medo, seja de uma vida passada, seja do útero, seja dos primeiros anos de vida, mas nunca lhe digo que seu medo é irracional, é desproporcional, pois sei que o seu medo é racional e proporcional à intensidade do que sentiu na situação original.",
       "(extraído do livro \"Tratando Fobia, Pânico e Depressão com a Terapia de Regressão a Vidas Passadas\" – Mauro Kwitko – Besourobox Edições)"
     ]
+  },
+  "natal": {
+    "aria": "Campanha de Natal",
+    "eyebrow": "Campanha de Natal",
+    "title": "nos livros do Dr. Mauro",
+    "subtitle": "Presenteie quem você ama (ou a si mesmo) neste Natal. Clique no livro, vá para a BesouroBox e use o cupom no carrinho.",
+    "copyAria": "Copiar cupom de desconto",
+    "couponLabel": "Cupom",
+    "copied": "Copiado!",
+    "copy": "Copiar",
+    "cta": "Ver todos os livros",
+    "howTo": "Cole o cupom no carrinho da BesouroBox para receber o desconto.",
+    "buy": "Comprar na BesouroBox",
+    "detailNotice": "Campanha de Natal: use o cupom",
+    "detailNotice2": "e ganhe 20% de desconto na BesouroBox"
   }
 }

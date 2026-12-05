@@ -10,6 +10,7 @@ import { ARTICLES } from '@/data/articles';
 import { getArticleImage } from '@/data/articleImages';
 import { supabase } from '@/integrations/supabase/client';
 import { Marquee } from '@/components/public/Marquee';
+import NatalBanner from '@/components/public/NatalBanner';
 import { getArrayTranslation } from '@/i18n';
 import putinCoverFeira from '@/assets/feira/putin-cover-feira.jpg.asset.json';
 
@@ -233,6 +234,9 @@ const Home = () => {
 
   return (
     <div id="home" className="overflow-hidden">
+      {/* CAMPANHA DE NATAL (primeira coisa da página) */}
+      <NatalBanner />
+
       {/* HERO CAROUSEL */}
       <HeroCarousel navigate={navigate} />
 

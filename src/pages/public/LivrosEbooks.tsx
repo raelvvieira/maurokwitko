@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { BOOKS } from '@/data/books';
 import { useEbooks } from '@/hooks/useSupabaseData';
 import Marquee from '@/components/public/Marquee';
+import { NATAL, isNatalBook } from '@/data/natal';
 import amazonIcon from '@/assets/amazon-icon.png';
 
 const fadeUp = {
@@ -70,6 +71,11 @@ const LivrosEbooks = () => {
                     className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />
+                  {isNatalBook(b.slug) && (
+                    <span className="absolute left-1.5 top-1.5 rounded-full bg-amber-300 px-2 py-0.5 text-[10px] md:text-xs font-extrabold text-amber-950 shadow">
+                      -{NATAL.discount}%
+                    </span>
+                  )}
                 </Link>
                 <div className="p-3 md:p-5 flex flex-col gap-2 md:gap-3 flex-1">
                   <h3 className="font-semibold text-xs md:text-base leading-snug line-clamp-3 min-h-[3rem] md:min-h-[3.5rem]">

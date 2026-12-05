@@ -67,7 +67,7 @@ const NatalBanner = () => {
                   {NATAL.discount}% OFF
                 </span>
                 <span className="block mt-2">
-                  {t('natal.title', { defaultValue: 'nos livros do Dr. Mauro' })}
+                  {t('natal.title', { defaultValue: 'nos livros do Dr. Mauro' })}
                 </span>
               </h1>
 

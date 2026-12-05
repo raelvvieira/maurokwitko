@@ -1063,17 +1063,19 @@
   },
   "natal": {
     "aria": "Christmas campaign",
-    "eyebrow": "Christmas campaign",
-    "title": "on Dr. Mauro's books",
-    "subtitle": "Give a gift to someone you love (or to yourself) this Christmas. Click a book, go to BesouroBox and use the coupon at checkout.",
+    "eyebrow": "Christmas special",
+    "title": "This Christmas, give a book that touches the soul",
+    "subtitle": "Some gifts stay on the shelf, and some stay with a person for life. Choose one of Dr. Mauro's books for someone you love, or for yourself.",
     "copyAria": "Copy discount coupon",
-    "couponLabel": "Coupon",
+    "couponLabel": "Your coupon",
     "copied": "Copied!",
     "copy": "Copy",
     "cta": "See all books",
-    "howTo": "Paste the coupon in the BesouroBox cart to get the discount.",
+    "howTo": "It's simple: tap the book you chose, it opens in the BesouroBox store, and at checkout just type the coupon.",
     "buy": "Buy at BesouroBox",
     "detailNotice": "Christmas campaign: use coupon",
-    "detailNotice2": "and get 20% off at BesouroBox"
+    "detailNotice2": "and get 20% off at BesouroBox",
+    "discountNote": "on 6 selected books",
+    "wish": "Happy holidays and happy reading!"
   }
 }

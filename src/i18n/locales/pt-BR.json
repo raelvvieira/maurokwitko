@@ -1108,17 +1108,19 @@
   },
   "natal": {
     "aria": "Campanha de Natal",
-    "eyebrow": "Campanha de Natal",
-    "title": "nos livros do Dr. Mauro",
-    "subtitle": "Presenteie quem você ama (ou a si mesmo) neste Natal. Clique no livro, vá para a BesouroBox e use o cupom no carrinho.",
+    "eyebrow": "Especial de Natal",
+    "title": "Neste Natal, dê de presente um livro que toca a alma",
+    "subtitle": "Tem presente que fica na estante, e tem presente que acompanha a pessoa pela vida. Escolha um livro do Dr. Mauro para quem você ama, ou para você.",
     "copyAria": "Copiar cupom de desconto",
-    "couponLabel": "Cupom",
+    "couponLabel": "Seu cupom",
     "copied": "Copiado!",
     "copy": "Copiar",
     "cta": "Ver todos os livros",
-    "howTo": "Cole o cupom no carrinho da BesouroBox para receber o desconto.",
+    "howTo": "É simples: toque no livro que você escolheu, ele abre na loja da BesouroBox, e na hora de pagar é só digitar o cupom.",
     "buy": "Comprar na BesouroBox",
     "detailNotice": "Campanha de Natal: use o cupom",
-    "detailNotice2": "e ganhe 20% de desconto na BesouroBox"
+    "detailNotice2": "e ganhe 20% de desconto na BesouroBox",
+    "discountNote": "em 6 livros selecionados",
+    "wish": "Boas festas e boas leituras!"
   }
 }

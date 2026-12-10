@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Tutorial — Liberar acesso ao portfólio empresarial</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#fff}
+body{font-family:'Inter',system-ui,sans-serif;color:#1c2b33;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;background:radial-gradient(1400px 900px at 50% 40%,#ffffff 0%,#f5f5f7 70%,#eeeef1 100%);overflow:hidden}
+.disp{font-family:'Inter Display','Inter',sans-serif}
+
+/* ---------- headline ---------- */
+.txt{position:absolute;left:0;right:0;text-align:center;will-change:opacity,transform,filter}
+.eyebrow{top:58px;font-size:24px;font-weight:600;color:#0b69c7;letter-spacing:.02em}
+.title{top:96px;font-size:64px;font-weight:700;letter-spacing:-.025em;color:#1d1d1f}
+.sub{top:184px;font-size:27px;font-weight:450;color:#6e6e73;letter-spacing:-.005em}
+.sub b{color:#1d1d1f;font-weight:600}
+.hero{top:380px;font-size:104px;font-weight:700;letter-spacing:-.035em;color:#1d1d1f;line-height:1.04}
+.hero-sub{top:640px;font-size:34px;font-weight:450;color:#6e6e73}
+.grad{background:linear-gradient(90deg,#0b69c7,#7b5cff 55%,#d34cc5);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- window ---------- */
+#win{position:absolute;left:312px;top:246px;width:1296px;height:773px;border-radius:18px;background:#fff;
+  box-shadow:0 40px 90px -20px rgba(0,0,0,.22),0 12px 30px -10px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.06);overflow:hidden;will-change:transform,opacity}
+#chrome{height:44px;background:#f6f6f8;border-bottom:1px solid #e5e5ea;position:relative}
+.dots{position:absolute;left:18px;top:15px;display:flex;gap:8px}
+.dots i{width:13px;height:13px;border-radius:50%;display:block}
+#url{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:440px;height:28px;border-radius:8px;background:#e9e9ee;
+  font-size:14px;color:#3a3a3c;display:flex;align-items:center;justify-content:center;gap:6px}
+#viewport{position:absolute;left:0;top:44px;width:1296px;height:729px;overflow:hidden;background:#fff}
+#cam{position:absolute;left:0;top:0;width:1440px;height:810px;transform-origin:0 0}
+#screen{position:absolute;left:0;top:0;width:1440px;height:810px;overflow:hidden;background:#fff}
+.scr{position:absolute;inset:0}
+
+/* ---------- generic ui ---------- */
+.sk{background:#e4e6eb;border-radius:6px;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 16px;border-radius:6px;font-size:14px;font-weight:600}
+.btn.pri{background:#0b69c7;color:#fff}
+.btn.sec{background:#fff;border:1px solid #cbd2d9;color:#1c2b33}
+.tg{position:relative;display:inline-block;width:40px;height:24px;border-radius:12px;background:#c4c9d0;flex:none}
+.tg i{position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.cb{width:20px;height:20px;border-radius:4px;border:2px solid #8a939c;display:inline-flex;align-items:center;justify-content:center;flex:none;background:#fff}
+.cb svg{opacity:0}
+.av{width:34px;height:34px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;flex:none}
+
+/* ---------- home ---------- */
+#home .side{position:absolute;left:0;top:0;bottom:0;width:240px;background:#fff;border-right:1px solid #e4e6eb}
+#home .logo{position:absolute;left:24px;top:22px;font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+#acct{position:absolute;left:16px;top:78px;width:208px;height:46px;border:1.5px solid #1c2b33;border-radius:8px;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:15px;font-weight:600}
+#acct .av{width:28px;height:28px;border-radius:50%;font-size:13px}
+.menu{position:absolute;left:16px;top:146px;width:208px}
+.menu div{height:42px;display:flex;align-items:center;gap:14px;padding:0 10px;font-size:15px;color:#1c2b33}
+.menu div span.ic{width:20px;height:20px;border-radius:5px;border:2px solid #606770;display:block}
+#home .main{position:absolute;left:240px;top:0;right:0;bottom:0;background:#f0f2f5;padding:28px 32px}
+#pop{position:absolute;left:16px;top:132px;width:660px;height:600px;background:#fff;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.06);transform-origin:20px 0;overflow:hidden}
+#pop .search{position:absolute;left:16px;top:16px;right:16px;height:40px;border:1px solid #cbd2d9;border-radius:8px;display:flex;align-items:center;padding:0 14px;color:#65676b;font-size:15px;gap:10px}
+#pop .left{position:absolute;left:0;top:70px;bottom:0;width:286px;background:#eef3fb;border-top:1px solid #e4e6eb;padding:22px 12px}
+#pop .right{position:absolute;left:286px;top:70px;right:0;bottom:0;border-top:1px solid #e4e6eb;padding:22px 18px}
+.pf{height:52px;border-radius:6px;display:flex;align-items:center;gap:12px;padding:0 10px;margin-bottom:4px}
+.pf.on{background:#1c2b33;color:#fff}
+#gear{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+#tip{position:absolute;left:428px;top:30px;background:#fff;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.18);padding:9px 14px;font-size:14px;white-space:nowrap}
+.asset{height:52px;border-radius:8px;display:flex;align-items:center;gap:12px;padding:0 12px;font-size:14px}
+.radio{width:20px;height:20px;border-radius:50%;border:2px solid #8a939c;flex:none;position:relative}
+.radio.on{border-color:#0b69c7}
+.radio.on:after{content:"";position:absolute;inset:3px;border-radius:50%;background:#0b69c7}
+
+/* ---------- settings ---------- */
+#settings{background:linear-gradient(180deg,#f3f0fb 0,#f7f8fa 140px)}
+#settings .hdr{position:absolute;left:0;right:0;top:0;height:76px;display:flex;align-items:center;padding:0 30px;gap:24px}
+#settings .nav{position:absolute;left:18px;top:86px;width:250px}
+.nv{height:36px;display:flex;align-items:center;padding:0 14px;font-size:14px;border-radius:6px;color:#1c2b33}
+.nv.h{font-weight:700;gap:10px;padding-left:10px;margin-top:8px}
+.nv.s{padding-left:30px}
+#settings .card{position:absolute;left:290px;top:86px;right:24px;bottom:0;background:#fff;border-radius:10px 10px 0 0;box-shadow:0 0 0 1px #e4e6eb;padding:24px}
+.row{display:flex;align-items:center;height:64px;border-bottom:1px solid #edf0f2;font-size:14px}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 7px;border-radius:4px}
+
+/* ---------- modal ---------- */
+#ovl{position:absolute;inset:0;background:rgba(28,43,51,.5)}
+#modal{position:absolute;left:220px;top:85px;width:1000px;height:640px;background:#fff;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden}
+#rail{position:absolute;left:0;top:0;bottom:0;width:210px;background:linear-gradient(180deg,#eef4fd,#f6f3fc);padding:24px 18px}
+#rail h4{font-size:17px;font-weight:700;margin-bottom:22px}
+.st{display:flex;align-items:center;gap:12px;height:38px;font-size:15px;color:#9aa3ab;position:relative;padding-left:6px;border-radius:6px;margin-bottom:4px}
+.st .c{width:20px;height:20px;border-radius:50%;border:2px solid #b8bfc6;flex:none;position:relative;display:flex;align-items:center;justify-content:center;background:#fff}
+.panel{position:absolute;left:210px;top:0;right:0;bottom:0;padding:26px 30px}
+.panel h3{font-size:20px;font-weight:700;margin-bottom:10px}
+.panel p.d{font-size:14px;color:#465a69;line-height:1.5}
+.foot{position:absolute;left:0;right:0;bottom:0;height:78px;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:0 28px}
+.field{height:44px;border:1.5px solid #0b69c7;border-radius:6px;display:flex;align-items:center;padding:0 14px;font-size:15px;margin-top:18px}
+.hr{height:1px;background:#e4e6eb;margin:22px 0}
+.opt{display:flex;align-items:center;gap:12px;font-size:15px}
+.lbl{font-size:16px;font-weight:700}
+.col{position:absolute;top:118px;bottom:78px;border-top:1px solid #e4e6eb}
+.ty{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:14px;border-radius:4px}
+.ty.hd{font-weight:700}
+.ty.ind{padding-left:24px}
+.badge{min-width:20px;height:20px;border-radius:10px;background:#e4e6eb;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.prm{display:flex;gap:12px;padding:8px 0}
+.prm .t{font-size:14px;font-weight:600}
+.prm .s{font-size:12px;color:#5d6c7a;line-height:1.35;margin-top:2px}
+
+/* ---------- overlays inside screen ---------- */
+.ring{position:absolute;border:3px solid #0b69c7;border-radius:14px;box-shadow:0 0 0 6px rgba(11,105,199,.15);pointer-events:none}
+.call{position:absolute;background:#1d1d1f;color:#fff;font-size:15px;font-weight:600;padding:8px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#cursor{position:absolute;left:0;top:0;width:30px;height:30px;pointer-events:none;transform-origin:4px 3px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+#ripple{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(11,105,199,.35);pointer-events:none}
+
+/* ---------- progress ---------- */
+#prog{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:8px}
+#prog i{display:block;width:44px;height:5px;border-radius:3px;background:#d9d9de;overflow:hidden;position:relative}
+#prog i b{position:absolute;left:0;top:0;bottom:0;background:#1d1d1f;border-radius:3px}
+#white{position:absolute;inset:0;background:#fff;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- headline segments are injected -->
+  <div id="texts"></div>
+
+  <div id="win">
+    <div id="chrome">
+      <div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+      <div id="url"><svg width="12" height="12" viewBox="0 0 24 24"><path fill="#6e6e73" d="M6 10V8a6 6 0 1 1 12 0v2h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1h1Zm2 0h8V8a4 4 0 1 0-8 0v2Z"/></svg><span id="urltxt"></span><span id="urlcaret" style="width:1.5px;height:16px;background:#0b69c7;display:inline-block"></span></div>
+    </div>
+    <div id="viewport"><div id="cam"><div id="screen">
+
+      <!-- ================= HOME ================= -->
+      <div class="scr" id="home">
+        <div class="side">
+          <div class="logo">Meta<br>Business Suite</div>
+          <div id="acct"><span class="av" style="background:#9a6bd1">S</span>Sua Empresa<svg style="margin-left:auto" width="14" height="14" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4z" fill="#1c2b33"/></svg></div>
+          <div class="menu">
+            <div><span class="ic"></span>Página inicial</div>
+            <div><span class="ic" style="border-radius:50%"></span>Notificações</div>
+            <div><span class="ic"></span>Conteúdo</div>
+            <div><span class="ic" style="border-radius:50%"></span>Caixa de entrada</div>
+            <div><span class="ic"></span>Anúncios</div>
+            <div><span class="ic"></span>Insights</div>
+            <div><span class="ic" style="border-radius:50%"></span>Mais ferramentas</div>
+          </div>
+          <div class="menu" style="top:auto;bottom:20px">
+            <div><span class="ic" style="border-radius:50%"></span>Pesquisar</div>
+            <div><span class="ic" style="border-radius:50%"></span>Configurações</div>
+            <div><span class="ic" style="border-radius:50%"></span>Ajuda</div>
+          </div>
+        </div>
+        <div class="main">
+          <div style="display:flex;gap:24px">
+            <div style="flex:1.1">
+              <div style="height:250px;border-radius:12px;background:linear-gradient(135deg,#dfe6f1,#cfd8e6)"></div>
+              <div style="display:flex;align-items:center;gap:14px;margin-top:-30px;padding-left:20px">
+                <span style="width:76px;height:76px;border-radius:50%;background:#9a6bd1;border:4px solid #fff;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:28px">S</span>
+                <div style="padding-top:26px"><div style="font-size:22px;font-weight:700">Sua Empresa</div><span class="sk" style="width:220px;height:10px;margin-top:8px"></span></div>
+              </div>
+              <div style="display:flex;gap:12px;margin-top:20px"><span class="btn pri" style="flex:1">Criar post</span><span class="btn sec" style="width:160px">Anunciar</span></div>
+              <div style="background:#fff;border-radius:10px;margin-top:20px;padding:18px">
+                <div style="font-size:17px;font-weight:700;margin-bottom:14px">Lista de tarefas</div>
+                <span class="sk" style="width:90%;height:10px;margin-bottom:14px"></span><span class="sk" style="width:75%;height:10px;margin-bottom:14px"></span><span class="sk" style="width:82%;height:10px"></span>
+              </div>
+            </div>
+            <div style="flex:.9;display:flex;flex-direction:column;gap:20px">
+              <div style="background:#fff;border-radius:10px;padding:18px;height:220px"><div style="font-size:17px;font-weight:700;margin-bottom:16px">Desempenho</div><div style="display:flex;align-items:flex-end;gap:10px;height:120px"><span class="sk" style="flex:1;height:40%"></span><span class="sk" style="flex:1;height:65%"></span><span class="sk" style="flex:1;height:50%"></span><span class="sk" style="flex:1;height:85%;background:#c9d9f2"></span><span class="sk" style="flex:1;height:70%"></span></div></div>
+              <div style="background:#fff;border-radius:10px;padding:18px;height:300px"><div style="font-size:17px;font-weight:700;margin-bottom:16px">Posts recentes</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px"><span class="sk" style="height:96px"></span><span class="sk" style="height:96px"></span><span class="sk" style="height:96px"></span><span class="sk" style="height:96px"></span><span class="sk" style="height:96px"></span><span class="sk" style="height:96px"></span></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="pop">
+          <div class="search"><svg width="16" height="16" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" stroke="#1c2b33" stroke-width="2.4" fill="none"/><path d="M15 15l6 6" stroke="#1c2b33" stroke-width="2.4"/></svg>Procurar um ativo de negócios</div>
+          <div class="left">
+            <div style="font-size:15px;font-weight:700;margin:0 0 12px 10px">Portfólios empresariais</div>
+            <div class="pf on"><span class="av" style="background:#c79be6;color:#3d2457">S</span><div><div style="font-size:15px;font-weight:700">Sua Empresa</div><div style="font-size:12px;opacity:.75">2 ativos de negócios</div></div><svg style="margin-left:auto" width="10" height="16" viewBox="0 0 10 16"><path d="M2 2l6 6-6 6" stroke="#fff" stroke-width="2" fill="none"/></svg></div>
+            <div class="pf"><span class="av" style="background:#e9eef4"></span><div><span class="sk" style="width:130px;height:10px;margin-bottom:7px"></span><span class="sk" style="width:90px;height:8px"></span></div></div>
+            <div class="pf"><span class="av" style="background:#e9eef4"></span><div><span class="sk" style="width:150px;height:10px;margin-bottom:7px"></span><span class="sk" style="width:90px;height:8px"></span></div></div>
+            <div class="pf"><span class="av" style="background:#e9eef4"></span><div><span class="sk" style="width:110px;height:10px;margin-bottom:7px"></span><span class="sk" style="width:90px;height:8px"></span></div></div>
+            <div class="pf"><span class="av" style="background:#e9eef4"></span><div><span class="sk" style="width:140px;height:10px;margin-bottom:7px"></span><span class="sk" style="width:90px;height:8px"></span></div></div>
+            <div class="pf"><span class="av" style="background:#e9eef4"></span><div><span class="sk" style="width:120px;height:10px;margin-bottom:7px"></span><span class="sk" style="width:90px;height:8px"></span></div></div>
+          </div>
+          <div class="right">
+            <div style="font-size:17px;font-weight:700">Sua Empresa</div>
+            <div style="font-size:13px;color:#0b69c7;margin-top:4px">Ir para a visão geral do portfólio empresarial</div>
+            <div id="gear"><svg width="22" height="22" viewBox="0 0 24 24"><path fill="none" stroke="#1c2b33" stroke-width="2" d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path fill="none" stroke="#1c2b33" stroke-width="2" stroke-linejoin="round" d="M10.3 2.5h3.4l.6 2.7 1.9 1.1 2.6-.9 1.7 2.9-2 1.9v2.2l2 1.9-1.7 2.9-2.6-.9-1.9 1.1-.6 2.7h-3.4l-.6-2.7-1.9-1.1-2.6.9-1.7-2.9 2-1.9v-2.2l-2-1.9 1.7-2.9 2.6.9 1.9-1.1z"/></svg></div>
+            <div style="font-size:15px;font-weight:700;margin:26px 0 12px">2 ativos de negócios</div>
+            <div class="asset" style="background:#dce8f7"><span class="radio on"></span><span class="av" style="background:#9a6bd1;border-radius:50%;width:30px;height:30px;font-size:13px">S</span><div><div style="font-weight:700">Sua Empresa</div><div style="font-size:12px;color:#5d6c7a">Página do Facebook, perfil do Instagram</div></div></div>
+            <div class="asset"><span class="radio"></span><span class="av" style="background:#9a6bd1;border-radius:50%;width:30px;height:30px;font-size:13px">S</span><div><div style="font-weight:700">@suaempresa</div><div style="font-size:12px;color:#5d6c7a">Perfil do Instagram</div></div></div>
+          </div>
+          <div id="tip">Configurações da empresa</div>
+        </div>
+      </div>
+
+      <!-- ================= SETTINGS ================= -->
+      <div class="scr" id="settings">
+        <div class="hdr">
+          <div style="font-size:22px;font-weight:700">Configurações</div>
+          <div style="display:flex;align-items:center;gap:12px"><span class="av" style="background:#c79be6;color:#3d2457">S</span><div><div style="font-size:14px;font-weight:700">Sua Empresa</div><div style="font-size:12px;color:#5d6c7a">Portfólio empresarial</div></div></div>
+        </div>
+        <div class="nav">
+          <div class="nv h">Informações da empresa</div>
+          <div class="nv h">Usuários</div>
+          <div class="nv s" id="nav-pessoas">Pessoas</div>
+          <div class="nv s">Parceiros</div>
+          <div class="nv s">Usuários do sistema</div>
+          <div class="nv h">Contas</div>
+          <div class="nv s">Páginas</div>
+          <div class="nv s">Contas de anúncios</div>
+          <div class="nv s">Grupos de ativos de negócios</div>
+          <div class="nv s">Apps</div>
+          <div class="nv s">Contas do Instagram</div>
+          <div class="nv s">Contas do WhatsApp</div>
+        </div>
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="font-size:20px;font-weight:700;margin-right:auto">Pessoas</div>
+            <div style="width:330px;height:36px;border:1px solid #cbd2d9;border-radius:6px;font-size:13px;color:#8a939c;display:flex;align-items:center;padding:0 12px">Pesquisar por nome, ID ou email</div>
+            <span class="btn sec">Filtros</span><span class="btn sec">Ações ▾</span>
+            <span class="btn pri" id="invite">+ Convidar pessoas</span>
+          </div>
+          <div class="row" style="height:46px;margin-top:18px;font-weight:700;font-size:13px"><div style="width:44%">Nome</div><div style="width:28%">Acesso ao portfólio empresarial</div><div>Última sessão ativa</div></div>
+          <div class="row"><div style="width:44%;display:flex;align-items:center;gap:12px"><span class="av" style="background:#e4e6eb;border-radius:50%"></span><div><div style="font-weight:600">Você</div><span class="sk" style="width:150px;height:8px;margin-top:6px"></span></div></div><div style="width:28%">Acesso total<div style="font-size:12px;color:#5d6c7a">Tudo</div></div><div>Hoje<div><span class="pill" style="background:#dff3e4;color:#1e7b34">Ativo</span></div></div></div>
+          <div class="row"><div style="width:44%;display:flex;align-items:center;gap:12px"><span class="av" style="background:#e4e6eb;border-radius:50%"></span><div><span class="sk" style="width:120px;height:10px"></span><span class="sk" style="width:160px;height:8px;margin-top:6px"></span></div></div><div style="width:28%"><span class="sk" style="width:90px;height:10px"></span></div><div><span class="sk" style="width:110px;height:10px"></span></div></div>
+        </div>
+
+        <div id="ovl"></div>
+        <div id="modal">
+          <div id="rail">
+            <h4>Convidar pessoas</h4>
+            <div class="st" id="st0"><span class="c"></span>Inserir email</div>
+            <div class="st" id="st1"><span class="c"></span>Conceder acesso</div>
+            <div class="st" id="st2"><span class="c"></span>Atribuir ativos</div>
+            <div class="st" id="st3"><span class="c"></span>Analisar</div>
+          </div>
+
+          <!-- A: email -->
+          <div class="panel" id="pA">
+            <h3>Inserir endereços de email</h3>
+            <p class="d">Insira os emails das pessoas que você quer convidar para o portfólio empresarial <b>Sua Empresa</b>. Notificações sobre o portfólio também serão enviadas para esses emails.</p>
+            <div class="field" id="email"><span id="emailtxt"></span><span id="emailcaret" style="width:1.5px;height:20px;background:#1c2b33;display:inline-block;margin-left:1px"></span><span id="emailph" style="color:#8a939c">Insira os endereços de email</span></div>
+            <div class="hr"></div>
+            <div class="lbl" style="margin-bottom:14px">Configurações adicionais</div>
+            <div class="opt" id="opt-temp" style="display:inline-flex"><span class="tg" id="tg-temp"><i></i></span>Acesso temporário</div>
+            <div class="foot"><span class="btn sec">Cancelar</span><span class="btn pri" id="nextA">Avançar</span></div>
+          </div>
+
+          <!-- B: access -->
+          <div class="panel" id="pB">
+            <h3>Conceder acesso ao portfólio empresarial</h3>
+            <p class="d">Selecione as tarefas que correspondem melhor ao que as pessoas precisam fazer no portfólio empresarial de <b>Sua Empresa</b>.</p>
+            <div class="lbl" style="margin-top:18px">Acesso parcial</div>
+            <div class="opt" style="margin-top:8px;opacity:.55"><span class="tg" style="background:#8fb8e6"><i style="left:19px"></i></span><div><b>Básico</b><div style="font-size:12px;color:#5d6c7a">Todas as pessoas adicionadas ao portfólio têm acesso básico.</div></div></div>
+            <div class="hr" style="margin:16px 0"></div>
+            <div class="lbl">Acesso total</div>
+            <div style="font-size:14px;font-weight:700;margin-top:8px">Tudo</div>
+            <div style="font-size:13px;color:#465a69;margin:2px 0 10px">O nível máximo de controle. A pessoa poderá fazer tudo no portfólio empresarial.</div>
+            <div class="opt" id="opt-full" style="display:inline-flex"><span class="tg" id="tg-full"><i></i></span>Gerenciar</div>
+            <div id="advlink" style="font-size:14px;color:#0b69c7;font-weight:600;margin-top:16px;display:flex;width:max-content;gap:6px;align-items:center">Ver opções avançadas <svg id="advcaret" width="12" height="12" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4z" fill="#0b69c7"/></svg></div>
+            <div id="adv" style="overflow:hidden;height:0">
+              <div style="padding-top:18px"><div id="advin" style="padding:2px 0">
+                <div style="font-size:14px;font-weight:700">Finanças</div>
+                <div style="display:flex;gap:40px;margin-top:10px">
+                  <div class="opt"><span class="tg" id="tg-fin1"><i></i></span>Ver</div>
+                  <div class="opt"><span class="tg" id="tg-fin2"><i></i></span>Gerenciar</div>
+                </div></div>
+              </div>
+            </div>
+            <div class="foot"><span class="btn sec">Voltar</span><span class="btn pri" id="nextB">Avançar</span></div>
+          </div>
+
+          <!-- C: assets -->
+          <div class="panel" id="pC">
+            <h3>Atribuir ativos de negócios</h3>
+            <p class="d">Atribua pessoas para trabalhar em Páginas do Facebook, contas do Instagram ou outros ativos de negócios do portfólio <b>Sua Empresa</b>.</p>
+            <div class="col" style="left:0;width:236px;padding:12px 8px;border-right:1px solid #e4e6eb">
+              <div class="ty hd" style="font-size:13px">Selecione o tipo de ativo</div>
+              <div class="ty" id="ty0">Páginas do Facebook<span class="badge" id="bd0">1</span></div>
+              <div class="ty" id="ty1">Contas de anúncios<span class="badge" id="bd1">1</span></div>
+              <div class="ty">Catálogos</div>
+              <div class="ty">Pixels</div>
+              <div class="ty" id="ty2">Contas do Instagram<span class="badge" id="bd2">1</span></div>
+              <div class="ty hd">Contas de mensagens</div>
+              <div class="ty ind" id="ty3">Contas vinculadas<span class="badge" id="bd3">1</span></div>
+              <div class="ty ind">Contas independentes</div>
+            </div>
+            <div class="col" style="left:236px;width:244px;padding:12px;border-right:1px solid #e4e6eb">
+              <div class="ty hd" style="font-size:13px;padding:0 2px">Selecione os ativos</div>
+              <div style="height:34px;border:1px solid #cbd2d9;border-radius:6px;font-size:13px;color:#8a939c;display:flex;align-items:center;padding:0 10px;margin:6px 0 10px">Pesquisar por nome ou ID</div>
+              <div id="assetbox" style="opacity:0">
+                <div class="opt" style="font-size:14px;height:32px"><span class="cb" id="cbAll"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6l3 3 5-6" stroke="#fff" stroke-width="2" fill="none"/></svg></span>Selecionar tudo</div>
+                <div id="assetrow" style="display:flex;gap:10px;align-items:center;padding:10px 8px;border-radius:6px;margin-top:4px">
+                  <span class="cb" id="cbA"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6l3 3 5-6" stroke="#fff" stroke-width="2" fill="none"/></svg></span>
+                  <span class="av" id="assetav" style="background:#9a6bd1;border-radius:50%;width:30px;height:30px;font-size:13px">S</span>
+                  <div><div style="font-size:14px;font-weight:600" id="assetname">Sua Página</div><div style="font-size:12px;color:#5d6c7a" id="assetsub">Página do Facebook</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="col" style="left:480px;right:0;padding:12px 18px 0">
+              <div class="ty hd" style="font-size:13px;padding:0">Atribuir permissões</div>
+              <div id="permbox" style="position:absolute;left:18px;right:18px;top:46px;bottom:0;overflow:hidden">
+                <div id="perm" style="opacity:0">
+                  <div style="font-size:14px;font-weight:700;margin:4px 0 4px">Acesso parcial (apenas ferramentas comerciais)</div>
+                  <div class="prm"><span class="tg"><i></i></span><div><div class="t">Conteúdo</div><div class="s">Crie, gerencie ou exclua posts, stories e muito mais.</div></div></div>
+                  <div class="prm"><span class="tg"><i></i></span><div><div class="t">Atividade da comunidade</div><div class="s">Analise e responda a comentários.</div></div></div>
+                  <div class="prm"><span class="tg"><i></i></span><div><div class="t">Mensagens e ligações</div><div class="s">Envie e responda a mensagens.</div></div></div>
+                  <div class="prm"><span class="tg"><i></i></span><div><div class="t">Anúncios</div><div class="s">Crie, gerencie e exclua anúncios.</div></div></div>
+                  <div class="prm"><span class="tg"><i></i></span><div><div class="t">Insights</div><div class="s">Veja o desempenho do conteúdo e dos anúncios.</div></div></div>
+                  <div class="prm"><span class="tg"><i></i></span><div><div class="t">Leads</div><div class="s">Acesse e gerencie leads.</div></div></div>
+                  <div class="hr" style="margin:12px 0"></div>
+                  <div style="font-size:15px;font-weight:700">Acesso total</div>
+                  <div class="prm" style="padding-bottom:22px"><span class="tg" id="tg-asset"><i></i></span><div><div class="t">Tudo</div><div class="s">Gerencie tudo no Facebook e nas ferramentas comerciais, inclusive o acesso de outras pessoas.</div></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="foot" style="border-top:1px solid #e4e6eb"><span id="selcount" style="font-size:14px;margin-right:auto"></span><span class="btn sec">Voltar</span><span class="btn pri" id="nextC">Avançar</span></div>
+          </div>
+
+          <!-- D: review -->
+          <div class="panel" id="pD">
+            <h3>Conferir o convite</h3>
+            <p class="d">Enviaremos um convite para o email abaixo chamando a pessoa para participar do portfólio empresarial <b>Sua Empresa</b>.</p>
+            <div class="lbl" style="margin-top:20px;font-size:15px">Adicionar ao portfólio empresarial</div>
+            <div class="opt" style="margin-top:10px"><span class="av" style="background:#e9eef4;border-radius:50%;color:#1c2b33;font-size:15px">@</span>raelvvieira@gmail.com</div>
+            <div class="lbl" style="margin-top:22px;font-size:15px">Acesso ao portfólio e aos ativos</div>
+            <div class="opt" style="margin-top:10px;align-items:flex-start"><span class="av" style="background:#c79be6;color:#3d2457">S</span><div style="font-size:14px"><b>Sua Empresa</b><div style="color:#5d6c7a">Acesso total: Tudo</div><div style="color:#5d6c7a">Opções avançadas: Finanças (ver e gerenciar)</div></div></div>
+            <div style="margin-left:17px;border-left:1.5px solid #cbd2d9;padding-left:22px;margin-top:6px;font-size:14px">
+              <div style="padding:6px 0"><b>Sua Página</b> <span style="color:#5d6c7a">· Página do Facebook · Acesso total</span></div>
+              <div style="padding:6px 0"><b>Conta de anúncios</b> <span style="color:#5d6c7a">· Acesso total</span></div>
+              <div style="padding:6px 0"><b>@suaempresa</b> <span style="color:#5d6c7a">· Instagram · Acesso total</span></div>
+              <div style="padding:6px 0"><b>WhatsApp da empresa</b> <span style="color:#5d6c7a">· Acesso total</span></div>
+            </div>
+            <div class="foot"><span class="btn sec">Voltar</span><span class="btn pri" id="send">Convidar com 4 ativos</span></div>
+          </div>
+
+          <!-- E: done -->
+          <div class="panel" id="pE" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+            <svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#e3f5e8"/><circle id="okc" cx="60" cy="60" r="44" fill="#22a55a"/><path id="okp" d="M40 61l14 14 27-30" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="70" stroke-dashoffset="70"/></svg>
+            <div style="font-size:30px;font-weight:700;margin-top:22px">Convite enviado</div>
+            <div style="font-size:16px;color:#5d6c7a;margin-top:8px">raelvvieira@gmail.com vai receber o convite por email.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- overlays -->
+      <div class="ring" id="ring"></div>
+      <div class="call" id="call"></div>
+      <div id="ripple"></div>
+      <svg id="cursor" viewBox="0 0 30 30"><path d="M4 3 L4 24 L9.5 18.8 L13.2 27 L17 25.3 L13.4 17.3 L21 17.3 Z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+    </div></div></div>
+  </div>
+
+  <div id="prog"></div>
+  <div id="white"></div>
+</div>
+
+<script>
+// ===================== engine =====================
+const $=s=>document.querySelector(s);
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const eout=t=>1-Math.pow(1-t,3);
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const lin=(t,a,b)=>b===a?(t>=a?1:0):cl((t-a)/(b-a));
+const E=(t,a,b)=>ease(lin(t,a,b));
+function kf(t,keys,fn=ease){
+  if(t<=keys[0][0])return keys[0][1];
+  for(let i=0;i<keys.length-1;i++){const [t0,v0]=keys[i],[t1,v1]=keys[i+1];
+    if(t<=t1){const p=fn(lin(t,t0,t1));return Array.isArray(v0)?v0.map((a,j)=>a+(v1[j]-a)*p):v0+(v1-v0)*p;}}
+  return keys[keys.length-1][1];
+}
+const mix=(a,b,p)=>a+(b-a)*p;
+function rgb(a,b,p){return `rgb(${a.map((x,i)=>Math.round(mix(x,b[i],p))).join(',')})`}
+function setTg(el,p){el.style.background=rgb([196,201,208],[11,105,199],p);el.firstElementChild.style.left=(3+16*p)+'px'}
+function setCb(el,p){el.style.background=rgb([255,255,255],[11,105,199],p);el.style.borderColor=rgb([138,147,156],[11,105,199],p);el.firstElementChild.style.opacity=p}
+
+// ===================== headline segments =====================
+// [start,end,eyebrow,title,sub]
+const SEG=[
+ [4.6,14.6,'Passo 1','Abra o Meta Business Suite.','Entre em <b>business.facebook.com</b> e clique no nome da empresa, no menu lateral.'],
+ [14.6,21.6,'Passo 2','Clique na engrenagem.','Ela fica ao lado do nome da empresa e abre as <b>Configurações</b>.'],
+ [21.6,28.2,'Passo 3','Pessoas → Convidar pessoas.','No menu da esquerda, em Usuários, clique em <b>Pessoas</b>.'],
+ [28.2,38.4,'Passo 4','Digite o e-mail.','Use <b>raelvvieira@gmail.com</b> e deixe <b>Acesso temporário</b> desmarcado.'],
+ [38.4,50.2,'Passo 5','Ative o acesso total.','Clique em <b>Ver opções avançadas</b> e ative todas as chaves.'],
+ [50.2,62.2,'Passo 6','Atribua os ativos, um por um.','Clique em cada ativo e, à direita, role até <b>Acesso total</b> e ative.'],
+ [62.2,70.6,'Passo 6','Atribua os ativos, um por um.','Não tem todos esses ativos? <b>Tudo bem.</b> Libere os que aparecerem.'],
+ [70.6,80.0,'Passo 7','Envie o convite.','Confira e clique em <b>Convidar</b>. Pronto.'],
+];
+const HERO=[
+ [0.2,4.6,'Liberar acesso<br><span class="grad">ao seu portfólio.</span>','Um passo a passo rápido no Meta Business Suite.'],
+ [80.4,87.5,'Pronto.<br><span class="grad">Acesso liberado.</span>','Obrigado! Daqui em diante, a gente cuida do resto.'],
+];
+const T=$('#texts');const segEls=[];
+SEG.forEach(s=>{const g={s};
+  // only rebuild eyebrow/title when they differ from the previous segment
+  g.e=document.createElement('div');g.e.className='txt eyebrow disp';g.e.innerHTML=s[2];
+  g.t=document.createElement('div');g.t.className='txt title disp';g.t.innerHTML=s[3];
+  g.u=document.createElement('div');g.u.className='txt sub';g.u.innerHTML=s[4];
+  T.append(g.e,g.t,g.u);segEls.push(g)});
+const heroEls=HERO.map(h=>{const a=document.createElement('div');a.className='txt hero disp';a.innerHTML=h[2];
+  const b=document.createElement('div');b.className='txt hero-sub';b.innerHTML=h[3];T.append(a,b);return {h,a,b}});
+function txtFx(el,t,a,b,dy=14,keepIn=false,keepOut=false){
+  const i=keepIn?1:E(t,a,a+.6), o=keepOut?1:1-E(t,b-.4,b);
+  const p=Math.min(i,o);
+  el.style.opacity=p;
+  const y=(1-i)*dy - (1-o)*dy*.6;
+  el.style.transform=`translateY(${y}px)`;
+  el.style.filter=p<1?`blur(${(1-p)*8}px)`:'none';
+}
+
+// progress
+const PG=$('#prog');const STEPS=[[4.6,14.6],[14.6,21.6],[21.6,28.2],[28.2,38.4],[38.4,50.2],[50.2,70.6],[70.6,80]];
+STEPS.forEach(()=>{const i=document.createElement('i');i.appendChild(document.createElement('b'));PG.appendChild(i)});
+
+// ===================== geometry =====================
+const scr=$('#screen');
+function P(sel,dx=0,dy=0){ // center of element in screen coords
+  if(Array.isArray(sel))return sel;
+  const e=typeof sel==='string'?$(sel):sel; const r=e.getBoundingClientRect(),s=scr.getBoundingClientRect(),k=s.width/1440;
+  return [(r.left+r.width/2-s.left)/k+dx,(r.top+r.height/2-s.top)/k+dy];
+}
+function R(sel){const e=$(sel);const r=e.getBoundingClientRect(),s=scr.getBoundingClientRect(),k=s.width/1440;
+  return [(r.left-s.left)/k,(r.top-s.top)/k,r.width/k,r.height/k]}
+
+// ===================== cursor & clicks =====================
+// waypoints: [time, target]; consecutive pairs with same target = hold
+const CUR=[
+ [7.4,[980,560]],[8.0,[980,560]],[9.3,'#acct'],
+ [14.9,'#acct'],[16.2,'#gear'],
+ [17.9,'#gear'],[19.4,[760,420]],
+ [21.8,[760,420]],[22.9,'#nav-pessoas'],
+ [24.1,'#nav-pessoas'],[25.6,'#invite'],
+ [28.4,[860,560]],[29.6,['#email',-150,0]],
+ [33.3,['#email',-150,0]],[34.3,['#tg-temp',10,16]],
+ [35.4,['#tg-temp',10,16]],[36.6,'#nextA'],
+ [38.8,'#nextB'],[40.0,['#tg-full',8,14]],
+ [40.6,['#tg-full',8,14]],[41.4,['#advlink',-30,0]],
+ [42.4,['#advlink',-30,0]],[43.2,'#tg-fin1'],
+ [43.8,'#tg-fin1'],[44.5,'#tg-fin2'],
+ [46.0,'#tg-fin2'],[47.8,'#nextB'],
+ [49.2,'#nextB'],[51.0,'#ty0'],
+ [51.6,'#ty0'],[52.4,'#cbA'],
+ [52.9,'#cbA'],[53.6,['#permbox',40,0]],
+ [55.2,['#permbox',40,0]],[55.9,'#tg-asset'],
+ [57.8,'#tg-asset'],[58.6,'#ty1'],
+ [59.2,'#ty1'],[59.8,'#cbA'],
+ [60.2,'#cbA'],[60.8,['#permbox',40,0]],
+ [61.2,['#permbox',40,0]],[61.7,'#tg-asset'],
+ [62.1,'#tg-asset'],[62.7,'#ty2'],
+ [63.1,'#ty2'],[63.6,'#cbA'],
+ [64.0,'#cbA'],[64.5,['#permbox',40,0]],
+ [64.8,['#permbox',40,0]],[65.2,'#tg-asset'],
+ [65.6,'#tg-asset'],[66.2,'#ty3'],
+ [66.6,'#ty3'],[67.1,'#cbA'],
+ [67.5,'#cbA'],[68.0,['#permbox',40,0]],
+ [68.3,['#permbox',40,0]],[68.7,'#tg-asset'],
+ [69.2,'#tg-asset'],[70.0,'#nextC'],
+ [71.4,'#nextC'],[73.0,'#send'],
+ [75.0,'#send'],[76.2,[880,560]],
+];
+const CLICKS=[9.6,17.6,23.2,26.0,29.9,36.9,41.7,43.5,44.8,48.1,51.9,52.7,56.2,59.0,60.0,61.9,62.9,63.8,65.4,66.4,67.3,68.9,70.3,73.4];
+function target(x){if(typeof x==='string')return P(x);if(typeof x[0]==='string')return P(x[0],x[1],x[2]);return x}
+
+// ===================== camera =====================
+// [time,[cx,cy,zoom]]
+const CAM=[
+ [0,[720,405,1]],[10.4,[720,405,1]],[11.8,[520,405,1.36]],
+ [18.3,[520,405,1.36]],[19.2,[720,405,1]],
+ [21.7,[720,405,1]],[22.9,[440,300,1.45]],
+ [24.0,[440,300,1.45]],[25.6,[1000,290,1.45]],
+ [26.2,[1000,290,1.45]],[27.3,[720,405,1]],
+ [28.4,[720,405,1]],[29.6,[760,300,1.5]],
+ [34.9,[760,300,1.5]],[36.4,[860,520,1.5]],
+ [37.1,[860,520,1.5]],[38.6,[760,400,1.35]],
+ [46.0,[760,400,1.35]],[47.6,[840,480,1.35]],
+ [48.4,[840,480,1.35]],[50.0,[720,405,1.28]],
+ [69.0,[720,405,1.28]],[70.4,[720,405,1.28]],[71.6,[730,420,1.3]],
+ [75.2,[730,420,1.3]],[76.4,[720,405,1.15]],
+];
+function camT(c){let [x,y,z]=c;x=cl(x,720/z,1440-720/z);y=cl(y,405/z,810-405/z);
+  return `translate(${(720-x*z)*0.9}px,${(405-y*z)*0.9}px) scale(${z*0.9})`}
+
+// ===================== state per time =====================
+const URL='business.facebook.com', EMAIL='raelvvieira@gmail.com';
+// assets phases: [typeClick, checkClick, scrollStart, scrollEnd, toggleClick, name, sub, avatarBg, avatarTxt]
+const PH=[
+ [51.9,52.7,53.7,55.2,56.2,'Sua Página','Página do Facebook','#9a6bd1','S'],
+ [59.0,60.0,60.5,61.1,61.9,'Conta de anúncios','Conta de anúncios','#0b69c7','$'],
+ [62.9,63.8,64.2,64.7,65.4,'@suaempresa','Conta do Instagram','#d34c8f','IG'],
+ [66.4,67.3,67.7,68.2,68.9,'WhatsApp da empresa','Conta vinculada','#22a55a','W'],
+];
+let maxScroll=0;
+
+function setStep(i,state){ // rail step: 0 todo,1 current,2 done
+  const el=$('#st'+i),c=el.firstElementChild;
+  el.style.color=state===0?'#9aa3ab':'#1c2b33';el.style.fontWeight=state===1?'700':'500';
+  el.style.background=state===1?'rgba(11,105,199,.10)':'transparent';
+  if(state===2){c.style.background='#1e7b34';c.style.borderColor='#1e7b34';c.innerHTML='<svg width="10" height="10" viewBox="0 0 12 12"><path d="M2 6l3 3 5-6" stroke="#fff" stroke-width="2.4" fill="none"/></svg>'}
+  else if(state===1){c.style.background='linear-gradient(90deg,#0b69c7 50%,#fff 50%)';c.style.borderColor='#0b69c7';c.innerHTML=''}
+  else{c.style.background='#fff';c.style.borderColor='#b8bfc6';c.innerHTML=''}
+}
+
+function render(t){
+  // ---- headlines
+  segEls.forEach((g,i)=>{const s=g.s;const prev=SEG[i-1],next=SEG[i+1];
+    const sameIn=prev&&prev[3]===s[3]&&Math.abs(prev[1]-s[0])<.01, sameOut=next&&next[3]===s[3]&&Math.abs(next[0]-s[1])<.01;
+    const vis=t>=s[0]-.01&&t<=s[1]+.01;
+    [g.e,g.t,g.u].forEach(e=>e.style.display=vis?'block':'none');
+    if(!vis)return;
+    txtFx(g.e,t,s[0],s[1],10,sameIn,sameOut);
+    txtFx(g.t,t,s[0]+.05,s[1],18,sameIn,sameOut);
+    txtFx(g.u,t,s[0]+.15,s[1],14);
+  });
+  heroEls.forEach(({h,a,b})=>{const vis=t>=h[0]-.01&&t<=h[1]+.01;a.style.display=b.style.display=vis?'block':'none';if(!vis)return;
+    txtFx(a,t,h[0],h[1],30);txtFx(b,t,h[0]+.35,h[1],20)});
+
+  // ---- progress
+  PG.style.opacity=E(t,4.6,5.4)*(1-E(t,79.6,80.3));
+  [...PG.children].forEach((i,k)=>{const [a,b]=STEPS[k];i.firstElementChild.style.width=(lin(t,a,b)*100)+'%'});
+
+  // ---- window
+  const wi=E(t,4.2,5.3), wo=E(t,79.6,80.4);
+  const win=$('#win');win.style.opacity=wi*(1-wo);
+  win.style.transform=`translateY(${(1-wi)*120 + wo*-40}px) scale(${0.94+0.06*wi - wo*.04})`;
+  win.style.display=(t<4.1||t>80.5)?'none':'block';
+
+  // url typing
+  const n=Math.round(lin(t,5.4,6.9)*URL.length);$('#urltxt').textContent=URL.slice(0,n);
+  $('#urlcaret').style.opacity=(t>5.2&&t<7.3&&(Math.floor(t*2.5)%2===0||t<6.95))?1:0;
+
+  // screens
+  const pageIn=E(t,7.0,7.6);
+  const hOut=E(t,18.2,18.5), toSet=E(t,18.5,18.95);
+  $('#home').style.opacity=pageIn*(1-hOut);$('#home').style.display=hOut>=1?'none':'block';
+  $('#settings').style.opacity=toSet;$('#settings').style.display=toSet<=0?'none':'block';
+
+  // popover
+  const po=E(t,9.7,10.05);const pop=$('#pop');pop.style.opacity=po;pop.style.transform=`translateY(${(1-po)*-8}px) scale(${.97+.03*po})`;
+  $('#tip').style.opacity=E(t,16.3,16.55)*(1-E(t,17.9,18.1));
+  $('#gear').style.background=t>16.1&&t<18.2?'#e4e6eb':'transparent';
+  $('#acct').style.background=t>9.0&&t<18?'#f0f2f5':'#fff';
+
+  // settings: pessoas selected
+  const ps=t>=23.3; const np=$('#nav-pessoas');np.style.background=ps?'#1c2b33':(t>22.7?'#eceff3':'transparent');np.style.color=ps?'#fff':'#1c2b33';np.style.fontWeight=ps?'700':'400';
+  $('#invite').style.background=t>25.4&&t<26.3?'#0a5aa8':'#0b69c7';
+
+  // modal
+  const mo=E(t,26.2,26.65);$('#ovl').style.opacity=mo;const md=$('#modal');md.style.opacity=E(t,26.25,26.45);
+  md.style.transform=`translateY(${(1-mo)*20}px) scale(${.96+.04*mo})`;
+  $('#ovl').style.display=$('#modal').style.display=mo<=0?'none':'block';
+
+  // panels: A until 37.2, B until 49.0, C until 70.5, D until 73.7, E after
+  const PAN=[['#pA',0,37.2],['#pB',37.2,49.0],['#pC',49.0,70.5],['#pD',70.5,73.7],['#pE',73.7,999]];
+  PAN.forEach(([s,a,b])=>{const el=$(s);const i=a===0?1:E(t,a,a+.35),o=b>900?0:E(t,b-.05,b+.15);const p=Math.min(i,1-o);
+    el.style.opacity=p;el.style.transform=`translateX(${(1-i)*24 - o*24}px)`;el.style.visibility=p<=0?'hidden':'visible'});
+  const stage=t<37.2?0:t<49?1:t<70.5?2:t<73.7?3:4;
+  for(let i=0;i<4;i++)setStep(i,i<stage?2:i===stage?1:0);
+
+  // A: email typing
+  const en=Math.round(lin(t,30.1,33.0)*EMAIL.length);$('#emailtxt').textContent=EMAIL.slice(0,en);
+  $('#emailph').style.display=en>0?'none':'inline';
+  $('#emailcaret').style.opacity=(t>29.95&&t<36.5&&(Math.floor(t*2.2)%2===0||(t>30.1&&t<33.0)))?1:0;
+  $('#email').style.borderColor=t>29.95?'#0b69c7':'#cbd2d9';
+  setTg($('#tg-temp'),0);
+  $('#nextA').style.opacity=en>=EMAIL.length?1:.4;
+
+  // B: toggles
+  setTg($('#tg-full'),1);
+  const ah=E(t,41.75,42.25);$('#adv').style.height=(ah*82)+'px';$('#advcaret').style.transform=`rotate(${ah*180}deg)`;
+  setTg($('#tg-fin1'),E(t,43.55,43.75));setTg($('#tg-fin2'),E(t,44.85,45.05));
+
+  // C: assets phases
+  let ph=-1;PH.forEach((p,i)=>{if(t>=p[0])ph=i});
+  for(let i=0;i<4;i++){const act=i===ph;const ty=$('#ty'+i);ty.style.background=act?'#e7f0fb':'transparent';ty.style.fontWeight=act?'700':'400';
+    const bd=$('#bd'+i);const shown=ph>i||(ph===i&&t>=PH[i][4]+.1);bd.style.opacity=shown?1:0}
+  if(ph>=0){const p=PH[ph];
+    $('#assetbox').style.opacity=E(t,p[0]+.05,p[0]+.3);
+    $('#assetname').textContent=p[5];$('#assetsub').textContent=p[6];$('#assetav').style.background=p[7];$('#assetav').textContent=p[8];
+    const ck=E(t,p[1]+.05,p[1]+.2);setCb($('#cbA'),ck);setCb($('#cbAll'),ck);$('#assetrow').style.background=ck>.5?'#e7f0fb':'transparent';
+    $('#perm').style.opacity=E(t,p[1]+.1,p[1]+.4);
+    $('#perm').style.transform=`translateY(${-kf(t,[[p[2],0],[p[3],maxScroll]])}px)`;
+    setTg($('#tg-asset'),E(t,p[4]+.05,p[4]+.25));
+  }else{$('#assetbox').style.opacity=0;$('#perm').style.opacity=0;setCb($('#cbA'),0)}
+  let cnt=0;PH.forEach(p=>{if(t>=p[1]+.1)cnt++});$('#selcount').textContent=cnt?`${cnt} ${cnt>1?'ativos selecionados':'ativo selecionado'}`:'';
+
+  // E: success check
+  const ok=E(t,73.9,74.6);$('#okp').setAttribute('stroke-dashoffset',70*(1-ok));
+  const sc=eout(lin(t,73.75,74.2));$('#okc').setAttribute('r',44*(.6+.4*sc));
+  $('#send').style.background=t>72.9&&t<73.6?'#0a5aa8':'#0b69c7';
+
+  // ---- camera
+  $('#cam').style.transform=camT(kf(t,CAM));
+
+  // ---- highlight ring + callout
+  const RINGS=[
+   ['#acct',8.9,10.0,''],
+   ['#gear',16.2,17.9,''],
+   ['#tg-temp',33.6,36.2,'Deixe desmarcado','#opt-temp','right'],
+   ['#tg-full',39.6,41.1,'Já vem ativado ✓','#opt-full','right'],
+   ['#advin',45.2,47.4,'Todas ativadas ✓','#advin','inright'],
+   ['#tg-asset',56.3,58.2,'Acesso total ✓','#tg-asset','top'],
+   ['#send',72.2,73.5,''],
+  ];
+  let rp=0,rc=null;RINGS.forEach(r=>{if(t>=r[1]-.1&&t<=r[2]+.3){rc=r;rp=E(t,r[1],r[1]+.3)*(1-E(t,r[2],r[2]+.3))}});
+  const ring=$('#ring'),call=$('#call');
+  if(rc&&rp>0){const [x,y,w,h]=R(rc[0]);const pad=8;ring.style.left=(x-pad)+'px';ring.style.top=(y-pad)+'px';ring.style.width=(w+pad*2)+'px';ring.style.height=(h+pad*2)+'px';
+    ring.style.opacity=rp;ring.style.transform=`scale(${1.08-.08*rp})`;ring.style.display='block';
+    if(rc[3]){call.style.display='block';call.textContent=rc[3];const [ax,ay,aw,ah]=R(rc[4]);const cw=call.offsetWidth;let cx,cy;
+      if(rc[5]==='top'){cx=ax-12;cy=ay-pad-52}else if(rc[5]==='inright'){cx=ax+aw-cw-16;cy=ay+ah/2-18}else{cx=ax+aw+pad+18;cy=ay+ah/2-18}
+      call.style.left=cx+'px';call.style.top=cy+'px';call.style.opacity=rp;call.style.transform=`translateY(${(1-rp)*6}px)`}
+    else call.style.display='none';
+  }else{ring.style.display='none';call.style.display='none'}
+
+  // ---- cursor
+  const cur=$('#cursor');
+  let ci=-1;for(let i=0;i<CUR.length;i++)if(t>=CUR[i][0])ci=i;
+  let pos;
+  if(ci<0)pos=target(CUR[0][1]);else if(ci>=CUR.length-1)pos=target(CUR[CUR.length-1][1]);
+  else{const a=CUR[ci],b=CUR[ci+1];const pa=target(a[1]),pb=target(b[1]);const p=ease(lin(t,a[0],b[0]));
+    // slight arc
+    const arc=Math.sin(p*Math.PI)*Math.min(40,Math.hypot(pb[0]-pa[0],pb[1]-pa[1])*.08);
+    pos=[mix(pa[0],pb[0],p),mix(pa[1],pb[1],p)-arc]}
+  const cvis=E(t,7.3,7.7)*(1-E(t,75.8,76.3));
+  let press=0;CLICKS.forEach(c=>{if(t>=c-.08&&t<=c+.22)press=Math.max(press,1-Math.abs(t-c-.04)/.16)});
+  cur.style.opacity=cvis;cur.style.transform=`translate(${pos[0]-4}px,${pos[1]-3}px) scale(${1-.15*cl(press)})`;
+  // ripple
+  let rip=null;CLICKS.forEach(c=>{if(t>=c&&t<=c+.55)rip=c});
+  const rpl=$('#ripple');
+  if(rip!==null){const q=lin(t,rip,rip+.55);rpl.style.display='block';rpl.style.left=pos[0]+'px';rpl.style.top=pos[1]+'px';rpl.style.opacity=(1-q)*.9;rpl.style.transform=`scale(${.3+eout(q)*1.3})`}
+  else rpl.style.display='none';
+
+  // ---- final white
+  $('#white').style.opacity=E(t,87.3,88.0);
+}
+
+function init(){
+  // measure scroll extent with modal laid out
+  $('#settings').style.display='block';$('#modal').style.display='block';$('#pC').style.visibility='visible';
+  const box=$('#permbox'),inner=$('#perm');maxScroll=Math.max(0,inner.scrollHeight-box.clientHeight);
+}
+window.DURATION=88;
+window.renderAt=t=>{render(t)};
+document.fonts.ready.then(()=>{init();render(0);window.READY=true;
+  if(!navigator.webdriver){const t0=performance.now();const loop=()=>{const t=((performance.now()-t0)/1000)%window.DURATION;render(t);requestAnimationFrame(loop)};loop()}});
+</script>
+</body>
+</html>

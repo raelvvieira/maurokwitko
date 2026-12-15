@@ -104,7 +104,9 @@ Deno.serve(async (req) => {
   // callers can trigger queue processing.
   const token = authHeader.slice('Bearer '.length).trim()
   const claims = parseJwtClaims(token)
-  if (claims?.role !== 'service_role') {
+  // Accept the project's secret key (new "sb_secret_..." format, not a JWT)
+  // or a legacy service_role JWT.
+  if (token !== supabaseServiceKey && claims?.role !== 'service_role') {
     return new Response(
       JSON.stringify({ error: 'Forbidden' }),
       { status: 403, headers: { 'Content-Type': 'application/json' } }

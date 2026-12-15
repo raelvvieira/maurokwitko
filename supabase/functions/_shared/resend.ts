@@ -3,7 +3,7 @@
 // Required secrets:
 //   RESEND_API_KEY   — API key from resend.com (domain envio.maurokwitko.com must be verified there)
 // Optional:
-//   SITE_URL         — public site URL used in unsubscribe links (default https://maurokwitko.com)
+//   SITE_URL         — public site URL used in unsubscribe links (default https://www.maurokwitko.com.br)
 
 export class EmailSendError extends Error {
   status: number
@@ -28,7 +28,7 @@ export interface QueuedEmail {
 }
 
 function unsubscribeLinks(token: string) {
-  const siteUrl = (Deno.env.get('SITE_URL') ?? 'https://maurokwitko.com').replace(/\/$/, '')
+  const siteUrl = (Deno.env.get('SITE_URL') ?? 'https://www.maurokwitko.com.br').replace(/\/$/, '')
   const supabaseUrl = Deno.env.get('SUPABASE_URL')!
   return {
     page: `${siteUrl}/unsubscribe?token=${encodeURIComponent(token)}`,

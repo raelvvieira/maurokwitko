@@ -36,9 +36,9 @@ const EMAIL_TEMPLATES: Record<string, React.ComponentType<any>> = {
 
 // Configuration
 const SITE_NAME = "clubedeestudos"
-const SENDER_DOMAIN = "notify.maurokwitko.com"
+const SENDER_DOMAIN = "envio.maurokwitko.com"
 const ROOT_DOMAIN = "maurokwitko.com"
-const FROM_DOMAIN = "notify.maurokwitko.com" // Domain shown in From address (may be root or sender subdomain)
+const FROM_DOMAIN = "envio.maurokwitko.com" // Domain shown in From address (may be root or sender subdomain)
 
 // Webhook handler - verifies signature and sends email
 // Supabase Auth "Send Email Hook" (Authentication → Hooks → Send Email → HTTPS).

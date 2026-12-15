@@ -21,7 +21,7 @@ select vault.create_secret('COLE_A_SERVICE_ROLE_AQUI', 'email_queue_service_role
 ```
 
 ### 2. Resend (envio de e-mail)
-1. Crie conta em resend.com → **Domains** → adicione `notify.maurokwitko.com` e configure os DNS que ele pedir.
+1. Crie conta em resend.com → **Domains** → adicione `envio.maurokwitko.com` e configure os DNS que ele pedir.
 2. **API Keys** → crie uma chave.
 3. **Webhooks** → endpoint `https://epxuiqeauqraihrqfnkx.supabase.co/functions/v1/handle-email-suppression`, eventos `email.bounced` e `email.complained`. Copie o *signing secret*.
 

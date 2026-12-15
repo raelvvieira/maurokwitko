@@ -1,7 +1,7 @@
 // Email sending via Resend (https://resend.com) — replaces the Lovable email API.
 //
 // Required secrets:
-//   RESEND_API_KEY   — API key from resend.com (domain notify.maurokwitko.com must be verified there)
+//   RESEND_API_KEY   — API key from resend.com (domain envio.maurokwitko.com must be verified there)
 // Optional:
 //   SITE_URL         — public site URL used in unsubscribe links (default https://maurokwitko.com)
 

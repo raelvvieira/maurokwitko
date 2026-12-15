@@ -6,9 +6,11 @@ type MarqueeProps<T> = {
   renderItem: (item: T, index: number) => ReactNode;
   duration?: number;
   gap?: number;
+  /** Classe 'from-*' das faixas de esmaecimento nas bordas (cor do fundo da seção). */
+  fadeFrom?: string;
 };
 
-export function Marquee<T>({ items, renderItem, duration = 50, gap = 24 }: MarqueeProps<T>) {
+export function Marquee<T>({ items, renderItem, duration = 50, gap = 24, fadeFrom = 'from-background' }: MarqueeProps<T>) {
   const [paused, setPaused] = useState(false);
   const resumeTimer = useRef<number | null>(null);
   if (!items.length) return null;
@@ -35,8 +37,8 @@ export function Marquee<T>({ items, renderItem, duration = 50, gap = 24 }: Marqu
         onPointerUp={scheduleResume}
       >
         {/* edge fades */}
-        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 md:w-24 z-10 bg-gradient-to-r from-background to-transparent" />
-        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 md:w-24 z-10 bg-gradient-to-l from-background to-transparent" />
+        <div className={`pointer-events-none absolute left-0 top-0 bottom-0 w-10 md:w-24 z-10 bg-gradient-to-r ${fadeFrom} to-transparent`} />
+        <div className={`pointer-events-none absolute right-0 top-0 bottom-0 w-10 md:w-24 z-10 bg-gradient-to-l ${fadeFrom} to-transparent`} />
 
         <motion.div
           className="flex w-max"

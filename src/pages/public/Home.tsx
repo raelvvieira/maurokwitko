@@ -1,10 +1,8 @@
 import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Check, Quote, Mail, MessageCircle, CalendarDays } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Check, Quote, Mail, MessageCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import useEmblaCarousel from 'embla-carousel-react';
-import Autoplay from 'embla-carousel-autoplay';
 import { BOOKS } from '@/data/books';
 import { ARTICLES } from '@/data/articles';
 import { getArticleImage } from '@/data/articleImages';
@@ -35,10 +33,13 @@ const GALLERY = [
 
 type Ebook = { id: string; title: string; cover_url: string | null };
 
-const greenButtonAnim = {
-  animate: { scale: [1, 1.03, 1] },
-  transition: { duration: 2.4, repeat: Infinity, ease: 'easeInOut' as const },
-};
+// Identidade da home: azul-noite com dourado suave (o roxo fica só na página da Formação/ABPR).
+const SERIF = "font-['Fraunces',Georgia,serif]";
+const EYEBROW = 'text-[11px] font-bold tracking-[0.22em] uppercase';
+const GOLD_BTN =
+  'inline-flex items-center gap-2 rounded-full bg-[#d9b872] text-[#0c1a33] font-semibold shadow-[0_10px_30px_-10px_rgba(217,184,114,0.7)] transition-all hover:bg-[#e6cb8f] hover:-translate-y-0.5';
+const NAVY_BTN =
+  'inline-flex items-center gap-2 rounded-full bg-[#14274a] text-white font-semibold shadow-[0_10px_30px_-12px_rgba(12,26,51,0.7)] transition-all hover:bg-[#1c3563] hover:-translate-y-0.5';
 
 type Slide = {
   eyebrow: string;
@@ -108,123 +109,148 @@ const useHeroSlides = (): Slide[] => {
   });
 };
 
+
 const HeroCarousel = ({ navigate }: { navigate: (path: string) => void }) => {
   const HERO_SLIDES = useHeroSlides();
+  const total = HERO_SLIDES.length;
+  const [selected, setSelected] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const touchX = useRef<number | null>(null);
   const prefersReducedMotion =
     typeof window !== 'undefined' &&
     window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-  const autoplayRef = useRef(
-    Autoplay({ delay: 6000, stopOnInteraction: false, stopOnMouseEnter: true })
-  );
-
-  const [emblaRef, emblaApi] = useEmblaCarousel(
-    { loop: true, align: 'start' },
-    prefersReducedMotion ? [] : [autoplayRef.current]
-  );
-  const [selected, setSelected] = useState(0);
+  const go = (n: number) => setSelected(((n % total) + total) % total);
 
   useEffect(() => {
-    if (!emblaApi) return;
-    const onSelect = () => setSelected(emblaApi.selectedScrollSnap());
-    onSelect();
-    emblaApi.on('select', onSelect);
-    emblaApi.on('reInit', onSelect);
-  }, [emblaApi]);
+    if (paused || prefersReducedMotion || total < 2) return;
+    const id = window.setTimeout(() => setSelected((s) => (s + 1) % total), 7000);
+    return () => window.clearTimeout(id);
+  }, [selected, paused, prefersReducedMotion, total]);
 
   return (
-    <section className="relative pt-24 md:pt-32 pb-12 md:pb-16">
-      <div className="absolute inset-0 -z-10 mesh-gradient opacity-60" />
-      <div className="max-w-7xl mx-auto px-4 md:px-6 relative">
-        <div className="rounded-[2rem] border border-border/60 ring-1 ring-border/40 bg-card/60 backdrop-blur-sm shadow-sm p-5 sm:p-8 md:p-16 lg:p-20">
-          <div className="overflow-hidden rounded-[1.5rem]" ref={emblaRef} aria-roledescription="carousel">
-            <div className="flex -ml-6 md:-ml-10">
-              {HERO_SLIDES.map((slide, idx) => (
-                <div
-                  key={slide.titleAccent}
-                  className="min-w-0 shrink-0 grow-0 basis-full pl-6 md:pl-10"
-                  role="group"
-                  aria-roledescription="slide"
-                  aria-label={`Slide ${idx + 1} de ${HERO_SLIDES.length}`}
-                >
-                  <div className="grid md:grid-cols-2 gap-10 md:gap-20 items-center">
-                    <div className="space-y-6">
-                      <span className="inline-block text-[11px] font-bold tracking-[0.18em] text-primary uppercase">
-                        {slide.eyebrow}
-                      </span>
-                      <h1 className="font-bold tracking-tight text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-[1.05] [overflow-wrap:normal] [word-break:normal] [hyphens:none]">
-                        {slide.titleStart}
-                        <span className="italic font-serif text-primary">{slide.titleAccent}</span>
-                        {slide.titleEnd}
-                      </h1>
-                      <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-lg hyphens-auto">
-                        {slide.description}
-                      </p>
-                      <div className="flex flex-wrap gap-3 pt-2">
-                        <motion.button
-                          animate={{ scale: [1, 1.03, 1] }}
-                          transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-                          onClick={() => navigate(slide.ctaHref)}
-                          className={`inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold transition-colors shadow-md ${
-                            slide.isFeira
-                              ? 'bg-amber-400 text-amber-950 hover:bg-amber-300 shadow-amber-400/40'
-                              : 'bg-emerald-600 text-white hover:bg-emerald-700'
-                          }`}
-                        >
-                          {slide.ctaLabel} <ArrowRight className="w-4 h-4" />
-                        </motion.button>
-                      </div>
-                    </div>
+    <section
+      className="relative overflow-hidden bg-[#0c1a33] text-white"
+      aria-roledescription="carousel"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
+      onTouchEnd={(e) => {
+        if (touchX.current === null) return;
+        const dx = e.changedTouches[0].clientX - touchX.current;
+        if (Math.abs(dx) > 50) go(selected + (dx < 0 ? 1 : -1));
+        touchX.current = null;
+      }}
+    >
+      {/* brilho de fundo */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_85%_10%,rgba(217,184,114,0.20),transparent_60%),radial-gradient(ellipse_60%_70%_at_0%_100%,rgba(64,110,190,0.35),transparent_60%)]" />
+      <div className="pointer-events-none absolute -right-40 top-1/2 h-[720px] w-[720px] -translate-y-1/2 rounded-full border border-[#d9b872]/15" />
+      <div className="pointer-events-none absolute -right-20 top-1/2 h-[520px] w-[520px] -translate-y-1/2 rounded-full border border-[#d9b872]/10" />
 
-                    <div className="relative">
-                      <div
-                        className={`relative aspect-[4/5] rounded-[2rem] overflow-hidden shadow-lg ${
-                          slide.isFeira
-                            ? 'bg-[#0b0f14] ring-[3px] ring-amber-400 shadow-xl shadow-amber-400/20'
-                            : 'bg-secondary ring-1 ring-border/40'
-                        }`}
-                      >
-                        <img
-                          src={slide.image}
-                          alt={slide.imageAlt}
-                          className={slide.isFeira ? 'w-full h-full object-contain' : 'w-full h-full object-cover'}
-                        />
-
-                        {slide.isFeira && (
-                          <div className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-400 text-amber-950 text-xs font-bold shadow-md">
-                            <CalendarDays className="w-3.5 h-3.5" />
-                            Feira do Livro
-                          </div>
-                        )}
-                      </div>
-                      <p className="mt-5 text-center text-sm md:text-base font-medium text-foreground/70 tracking-wide">
-                        {slide.caption}
-                      </p>
-                    </div>
+      <div className="relative max-w-7xl mx-auto px-5 md:px-8 py-14 md:py-24">
+        <div className="grid [&>*]:col-start-1 [&>*]:row-start-1">
+          {HERO_SLIDES.map((slide, idx) => {
+            const active = idx === selected;
+            const Title = idx === 0 ? 'h1' : 'h2';
+            return (
+              <div
+                key={slide.titleAccent}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`Slide ${idx + 1} de ${total}`}
+                aria-hidden={!active}
+                className={`grid md:grid-cols-[1.1fr_0.9fr] gap-10 md:gap-16 items-center transition-all ease-out ${
+                  active
+                    ? 'opacity-100 translate-y-0 duration-700 delay-300'
+                    : 'opacity-0 translate-y-3 duration-300 pointer-events-none'
+                }`}
+              >
+                <div className="space-y-6 md:space-y-7">
+                  <span className={`inline-flex items-center gap-3 ${EYEBROW} text-[#e2c88a]`}>
+                    <span className="h-px w-8 bg-[#d9b872]" />
+                    {slide.eyebrow}
+                  </span>
+                  <Title className={`${SERIF} font-medium tracking-tight text-[2.6rem] sm:text-6xl lg:text-7xl leading-[1.04] [overflow-wrap:normal] [word-break:normal] [hyphens:none]`}>
+                    {slide.titleStart}
+                    <span className="italic text-[#e2c88a]">{slide.titleAccent}</span>
+                    {slide.titleEnd}
+                  </Title>
+                  <p className="text-lg md:text-xl text-white/75 leading-relaxed max-w-xl">
+                    {slide.description}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-4 pt-2">
+                    <button
+                      tabIndex={active ? 0 : -1}
+                      onClick={() => navigate(slide.ctaHref)}
+                      className={`${GOLD_BTN} px-8 py-4 text-base`}
+                    >
+                      {slide.ctaLabel} <ArrowRight className="w-4 h-4" />
+                    </button>
+                    <span className="text-sm text-white/55 tracking-wide">{slide.caption}</span>
                   </div>
                 </div>
+
+                <div className="relative mx-auto w-full max-w-[300px] md:max-w-[420px]">
+                  <div className="absolute -inset-3 md:-inset-4 rounded-t-[999px] rounded-b-[2rem] border border-[#d9b872]/50" />
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[1.5rem] bg-[#14274a] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)]">
+                    <img
+                      src={slide.image}
+                      alt={slide.imageAlt}
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      className={slide.isFeira ? 'w-full h-full object-contain' : 'w-full h-full object-cover'}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0c1a33]/55 via-transparent to-transparent" />
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Controles */}
+        {total > 1 && (
+          <div className="mt-10 md:mt-14 flex items-center gap-5">
+            <div className="flex items-center gap-2">
+              {HERO_SLIDES.map((_, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => go(idx)}
+                  aria-label={`Ir para slide ${idx + 1}`}
+                  aria-current={selected === idx}
+                  className={`h-1.5 rounded-full transition-all duration-500 ${
+                    selected === idx ? 'w-12 bg-[#d9b872]' : 'w-5 bg-white/25 hover:bg-white/45'
+                  }`}
+                />
               ))}
             </div>
+            <div className="ml-auto flex items-center gap-2">
+              <button onClick={() => go(selected - 1)} aria-label="Slide anterior" className="h-11 w-11 rounded-full border border-white/20 flex items-center justify-center text-white/80 hover:bg-white/10 transition-colors">
+                <ArrowLeft className="w-4 h-4" />
+              </button>
+              <button onClick={() => go(selected + 1)} aria-label="Próximo slide" className="h-11 w-11 rounded-full border border-white/20 flex items-center justify-center text-white/80 hover:bg-white/10 transition-colors">
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
-
-          {/* Dots */}
-          <div className="flex items-center justify-center gap-2 mt-8">
-            {HERO_SLIDES.map((_, idx) => (
-              <button
-                key={idx}
-                onClick={() => emblaApi?.scrollTo(idx)}
-                aria-label={`Ir para slide ${idx + 1}`}
-                className={`h-2 rounded-full transition-all ${
-                  selected === idx ? 'w-8 bg-primary' : 'w-2 bg-border hover:bg-muted-foreground/40'
-                }`}
-              />
-            ))}
-          </div>
-        </div>
+        )}
       </div>
     </section>
   );
 };
+
+const CoverCard = ({ to, cover, title, dark, more }: { to: string; cover: string | null; title: string; dark?: boolean; more: string }) => (
+  <Link to={to} className="group block w-[140px] md:w-[210px] pt-3 pb-2">
+    <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-[#14274a] shadow-[0_22px_40px_-20px_rgba(12,26,51,0.65)] ring-1 ring-black/5 transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-[0_34px_60px_-22px_rgba(12,26,51,0.8)]">
+      {cover && <img src={cover} alt={title} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />}
+      <div className="absolute inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-[#0c1a33]/90 via-[#0c1a33]/40 to-transparent pt-12 pb-4 opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#d9b872] px-4 py-2 text-xs font-bold text-[#0c1a33]">
+          {more} <ArrowRight className="w-3 h-3" />
+        </span>
+      </div>
+    </div>
+    <h3 className={`mt-4 text-sm md:text-base font-semibold leading-snug line-clamp-2 ${dark ? 'text-white/90' : 'text-[#0c1a33]'}`}>{title}</h3>
+  </Link>
+);
 
 const Home = () => {
   const navigate = useNavigate();
@@ -244,223 +270,194 @@ const Home = () => {
       });
   }, []);
 
+  const stats = [
+    { n: '10k+', label: t('home.about.stats.atendimentos') },
+    { n: '25', label: t('home.about.stats.livros') },
+    { n: '70+', label: t('home.about.stats.turmas') },
+  ];
+
   return (
-    <div id="home" className="overflow-hidden">
+    <div id="home" className="overflow-hidden bg-[#fbf8f1] text-[#0c1a33]">
       {/* CAMPANHA DE NATAL (primeira coisa da página) */}
       <NatalBanner />
 
-      {/* HERO CAROUSEL */}
+      {/* HERO */}
       <HeroCarousel navigate={navigate} />
 
-      {/* LIVROS — Marquee */}
-      <section id="livros" className="relative py-12 md:py-16">
-        <div className="absolute -top-20 -left-20 w-96 h-96 bg-primary/10 rounded-full blur-3xl -z-10" />
-        <div className="absolute -bottom-20 -right-20 w-96 h-96 bg-accent/10 rounded-full blur-3xl -z-10" />
-        <div className="max-w-6xl mx-auto px-5 md:px-6 mb-10">
-          <motion.div {...fadeUp} className="flex items-end justify-between flex-wrap gap-4">
+      {/* LIVROS */}
+      <section id="livros" className="relative py-16 md:py-24">
+        <div className="max-w-6xl mx-auto px-5 md:px-6 mb-10 md:mb-12">
+          <motion.div {...fadeUp} className="flex items-end justify-between flex-wrap gap-6">
             <div>
-              <span className="text-[11px] font-bold tracking-[0.18em] text-primary uppercase">{t('home.books.eyebrow')}</span>
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight mt-2">{t('home.books.title')}</h2>
-              <p className="text-muted-foreground mt-3 max-w-xl">
-                {t('home.books.desc')}
-              </p>
+              <span className={`${EYEBROW} text-[#a5823a]`}>{t('home.books.eyebrow')}</span>
+              <h2 className={`${SERIF} text-4xl md:text-5xl font-medium tracking-tight mt-3`}>{t('home.books.title')}</h2>
+              <p className="text-[#0c1a33]/65 mt-4 max-w-xl text-base md:text-lg leading-relaxed">{t('home.books.desc')}</p>
             </div>
+            <Link to="/livros-e-ebooks" className={`${NAVY_BTN} px-6 py-3 text-sm`}>
+              {t('common.viewAll')} <ArrowRight className="w-4 h-4" />
+            </Link>
           </motion.div>
         </div>
 
         <Marquee
           items={BOOKS}
-          duration={60}
+          duration={70}
+          gap={28}
+          fadeFrom="from-[#fbf8f1]"
           renderItem={(book) => (
-            <Link
-              to={`/livros-e-ebooks/fisico/${book.slug}`}
-              className="group block w-[112px] md:w-[200px]"
-            >
-              <div className="relative w-[112px] h-[168px] md:w-[200px] md:h-[300px] rounded-2xl overflow-hidden bg-muted shadow-md ring-1 ring-border/40 group-hover:shadow-xl group-hover:ring-primary/30 transition-all duration-500 group-hover:-translate-y-1">
-                <img
-                  src={book.cover}
-                  alt={book.title}
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
-              </div>
-              <h3 className="mt-3 text-xs md:text-sm font-semibold leading-snug line-clamp-2">{book.title}</h3>
-              <motion.span
-                {...greenButtonAnim}
-                className="mt-2 w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition-colors shadow-sm"
-              >
-                {t('common.readMore')} <ArrowRight className="w-3 h-3" />
-              </motion.span>
-            </Link>
+            <CoverCard to={`/livros-e-ebooks/fisico/${book.slug}`} cover={book.cover} title={book.title} more={t('common.readMore')} />
           )}
         />
       </section>
 
-      {/* FORMAÇÃO — Course CTA */}
-      <section id="formacao" className="py-12 md:py-16 bg-secondary/30 border-y border-border/40">
-        <div className="max-w-6xl mx-auto px-5 md:px-6">
-          <motion.div
-            {...fadeUp}
-            className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-background to-secondary/40 border border-border/60 ring-1 ring-border/40 shadow-sm p-8 md:p-14 lg:p-16 grid md:grid-cols-2 gap-10 md:gap-14 items-center"
-          >
-            <div className="relative space-y-6">
-              <span className="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold tracking-wider uppercase">
+      {/* FORMAÇÃO */}
+      <section id="formacao" className="px-4 md:px-6">
+        <motion.div
+          {...fadeUp}
+          className="relative max-w-6xl mx-auto overflow-hidden rounded-[2rem] md:rounded-[2.5rem] bg-[#0c1a33] text-white shadow-[0_40px_90px_-40px_rgba(12,26,51,0.9)]"
+        >
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_0%_0%,rgba(64,110,190,0.35),transparent_60%)]" />
+          <div className="relative grid md:grid-cols-2 items-stretch">
+            <div className="p-8 md:p-14 lg:p-16 space-y-6 self-center">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#d9b872]/15 text-[#e2c88a] text-[11px] font-bold tracking-[0.16em] uppercase ring-1 ring-[#d9b872]/30">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#d9b872] animate-pulse" />
                 {t('home.formacao.badge')}
               </span>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight">
-                {t('home.formacao.titleStart')}<span className="italic font-serif text-primary">{t('home.formacao.titleAccent')}</span>
+              <h2 className={`${SERIF} text-4xl md:text-5xl font-medium tracking-tight leading-[1.08]`}>
+                {t('home.formacao.titleStart')}<span className="italic text-[#e2c88a]">{t('home.formacao.titleAccent')}</span>
               </h2>
-              <p className="text-muted-foreground leading-relaxed max-w-md">
-                {t('home.formacao.desc')}
-              </p>
-              <ul className="space-y-3 pt-2">
+              <p className="text-white/70 leading-relaxed text-base md:text-lg max-w-md">{t('home.formacao.desc')}</p>
+              <ul className="space-y-3 pt-1">
                 {formacaoItems.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm text-foreground/80">
-                    <span className="mt-0.5 w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                      <Check className="w-3 h-3 text-primary" />
+                  <li key={item} className="flex items-start gap-3 text-base text-white/85">
+                    <span className="mt-0.5 w-5 h-5 rounded-full bg-[#d9b872]/20 flex items-center justify-center shrink-0">
+                      <Check className="w-3 h-3 text-[#e2c88a]" />
                     </span>
                     {item}
                   </li>
                 ))}
               </ul>
-              <button
-                onClick={() => navigate('/formacao')}
-                className="inline-flex items-center gap-2 mt-4 px-6 py-3 rounded-full bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors shadow-sm hover:shadow-md"
-              >
+              <button onClick={() => navigate('/formacao')} className={`${GOLD_BTN} mt-2 px-7 py-3.5 text-sm`}>
                 {t('home.formacao.cta')} <ArrowRight className="w-4 h-4" />
               </button>
             </div>
-
-            <div className="relative aspect-square md:aspect-[4/5] rounded-2xl overflow-hidden bg-secondary ring-1 ring-border/40">
+            <div className="relative min-h-[280px] md:min-h-[520px]">
               <img
                 src="https://i.ibb.co/bjyq508N/DR-MAURO-CURSO-DE-FORMA-O.jpg"
                 alt="Curso de Formação"
+                loading="lazy"
                 className="absolute inset-0 w-full h-full object-cover"
               />
+              <div className="absolute inset-0 bg-gradient-to-b md:bg-gradient-to-r from-[#0c1a33] via-[#0c1a33]/30 to-transparent" />
             </div>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </section>
 
-      {/* E-books do Clube */}
-      {ebooks.length > 0 && (
-        <section className="relative py-12 md:py-16">
-          <div className="absolute -top-20 -right-20 w-96 h-96 bg-primary/10 rounded-full blur-3xl -z-10" />
-          <div className="absolute -bottom-20 -left-20 w-96 h-96 bg-accent/10 rounded-full blur-3xl -z-10" />
-          <div className="max-w-6xl mx-auto px-5 md:px-6 mb-10">
-            <motion.div {...fadeUp}>
-              <span className="text-[11px] font-bold tracking-[0.18em] text-primary uppercase">{t('home.ebooks.eyebrow')}</span>
-              <h3 className="text-3xl md:text-4xl font-bold tracking-tight mt-2">{t('home.ebooks.title')}</h3>
-              <p className="text-muted-foreground mt-3 max-w-xl text-sm md:text-base">
-                {t('home.ebooks.desc')}
-              </p>
-            </motion.div>
-          </div>
-
-          <Marquee
-            items={ebooks}
-            duration={Math.max(60, Math.round(ebooks.length * 8.5))}
-            renderItem={(eb) => (
-              <Link
-                to={`/livros-e-ebooks/ebook/${eb.id}`}
-                className="group block w-[112px] md:w-[200px] text-left"
-              >
-                <div className="relative w-[112px] h-[168px] md:w-[200px] md:h-[300px] rounded-2xl overflow-hidden bg-muted shadow-md ring-1 ring-border/40 group-hover:shadow-xl group-hover:ring-primary/30 transition-all duration-500 group-hover:-translate-y-1">
-                  {eb.cover_url && (
-                    <img
-                      src={eb.cover_url}
-                      alt={eb.title}
-                      className="absolute inset-0 w-full h-full object-cover"
-                    />
-                  )}
-                </div>
-                <h4 className="mt-3 text-xs font-semibold leading-snug line-clamp-2">{eb.title}</h4>
-                <motion.span
-                  {...greenButtonAnim}
-                  className="mt-2 w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition-colors shadow-sm"
-                >
-                  {t('common.readMore')} <ArrowRight className="w-3 h-3" />
-                </motion.span>
-              </Link>
-            )}
-          />
-        </section>
-      )}
-
       {/* QUEM SOU EU */}
-      <section id="quem-sou-eu" className="py-12 md:py-16 bg-secondary/30 border-y border-border/40">
-        <div className="max-w-6xl mx-auto px-5 md:px-6 grid md:grid-cols-2 gap-12 md:gap-20 items-center">
-          <motion.div {...fadeUp} className="relative order-2 md:order-1">
-            <div className="absolute -inset-4 bg-gradient-to-br from-primary/15 to-transparent rounded-[2rem] blur-2xl" />
-            <div className="relative aspect-[4/5] rounded-[2rem] overflow-hidden shadow-xl ring-1 ring-border/40">
-              <img
-                src="https://i.ibb.co/358FCytk/DR-MAURO-2.jpg"
-                alt="Dr. Mauro Kwitko"
-                className="w-full h-full object-cover"
-              />
+      <section id="quem-sou-eu" className="py-16 md:py-28">
+        <div className="max-w-6xl mx-auto px-5 md:px-6 grid md:grid-cols-[0.9fr_1.1fr] gap-12 md:gap-20 items-center">
+          <motion.div {...fadeUp} className="relative order-2 md:order-1 mx-auto w-full max-w-md">
+            <div className="absolute -left-4 -top-4 md:-left-6 md:-top-6 h-full w-full rounded-[2rem] border-2 border-[#d9b872]/60" />
+            <div className="relative aspect-[4/5] rounded-[2rem] overflow-hidden shadow-[0_40px_80px_-35px_rgba(12,26,51,0.75)]">
+              <img src="https://i.ibb.co/358FCytk/DR-MAURO-2.jpg" alt="Dr. Mauro Kwitko" loading="lazy" className="w-full h-full object-cover" />
+            </div>
+            <div className="absolute -bottom-5 right-4 md:-right-6 rounded-2xl bg-[#0c1a33] text-white px-5 py-4 shadow-xl">
+              <p className={`${SERIF} text-3xl text-[#e2c88a] leading-none`}>30+</p>
+              <p className="text-[11px] tracking-[0.14em] uppercase text-white/70 mt-1.5">{t('home.about.yearsBadge', { defaultValue: 'anos de prática' })}</p>
             </div>
           </motion.div>
 
           <motion.div {...fadeUp} className="space-y-6 order-1 md:order-2">
-            <span className="text-[11px] font-bold tracking-[0.18em] text-primary uppercase">{t('home.about.eyebrow')}</span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight">
-              {t('home.about.titleStart')}<span className="italic font-serif text-primary">{t('home.about.titleAccent')}</span>
+            <span className={`${EYEBROW} text-[#a5823a]`}>{t('home.about.eyebrow')}</span>
+            <h2 className={`${SERIF} text-4xl md:text-6xl font-medium tracking-tight leading-[1.05]`}>
+              {t('home.about.titleStart')}<span className="italic text-[#a5823a]">{t('home.about.titleAccent')}</span>
             </h2>
-            <p className="text-muted-foreground leading-relaxed text-base md:text-lg">
-              {t('home.about.desc')}
-            </p>
-            <ul className="space-y-3 pt-2">
+            <p className="text-[#0c1a33]/70 leading-relaxed text-lg">{t('home.about.desc')}</p>
+            <ul className="space-y-3">
               {aboutItems.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm md:text-base text-foreground/85">
-                  <span className="mt-1 w-5 h-5 rounded-full bg-primary/15 flex items-center justify-center shrink-0">
-                    <Check className="w-3 h-3 text-primary" />
+                <li key={item} className="flex items-start gap-3 text-base text-[#0c1a33]/85">
+                  <span className="mt-1 w-5 h-5 rounded-full bg-[#d9b872]/30 flex items-center justify-center shrink-0">
+                    <Check className="w-3 h-3 text-[#7d5f1f]" />
                   </span>
                   {item}
                 </li>
               ))}
             </ul>
-            <div className="grid grid-cols-3 gap-4 pt-6 border-t border-border/40">
-              <div>
-                <p className="text-2xl md:text-3xl font-bold tracking-tight">10k+</p>
-                <p className="text-xs text-muted-foreground mt-1">{t('home.about.stats.atendimentos')}</p>
-              </div>
-              <div>
-                <p className="text-2xl md:text-3xl font-bold tracking-tight">25</p>
-                <p className="text-xs text-muted-foreground mt-1">{t('home.about.stats.livros')}</p>
-              </div>
-              <div>
-                <p className="text-2xl md:text-3xl font-bold tracking-tight">70+</p>
-                <p className="text-xs text-muted-foreground mt-1">{t('home.about.stats.turmas')}</p>
-              </div>
+            <div className="grid grid-cols-3 gap-3 md:gap-4 pt-4">
+              {stats.map((s) => (
+                <div key={s.label} className="rounded-2xl bg-white px-4 py-5 md:px-6 md:py-6 shadow-[0_18px_40px_-28px_rgba(12,26,51,0.5)] ring-1 ring-[#0c1a33]/5">
+                  <p className={`${SERIF} text-4xl md:text-5xl font-medium text-[#14274a] leading-none`}>{s.n}</p>
+                  <p className="text-xs md:text-sm text-[#0c1a33]/60 mt-2">{s.label}</p>
+                </div>
+              ))}
             </div>
+            <Link to="/quem-sou-eu" className="inline-flex items-center gap-2 text-sm font-semibold text-[#14274a] hover:gap-3 transition-all">
+              {t('common.readMore')} <ArrowRight className="w-4 h-4" />
+            </Link>
           </motion.div>
         </div>
       </section>
 
+      {/* E-BOOKS */}
+      {ebooks.length > 0 && (
+        <section className="relative py-16 md:py-24 bg-[#0c1a33] text-white">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_60%_at_100%_0%,rgba(217,184,114,0.14),transparent_60%)]" />
+          <div className="relative max-w-6xl mx-auto px-5 md:px-6 mb-10 md:mb-12">
+            <motion.div {...fadeUp} className="flex items-end justify-between flex-wrap gap-6">
+              <div>
+                <span className={`${EYEBROW} text-[#e2c88a]`}>{t('home.ebooks.eyebrow')}</span>
+                <h2 className={`${SERIF} text-4xl md:text-5xl font-medium tracking-tight mt-3 max-w-2xl leading-[1.1]`}>{t('home.ebooks.title')}</h2>
+                <p className="text-white/65 mt-4 max-w-xl text-base md:text-lg">{t('home.ebooks.desc')}</p>
+              </div>
+              <Link to="/clube-de-estudos" className={`${GOLD_BTN} px-6 py-3 text-sm`}>
+                {t('home.slides.2.cta')} <ArrowRight className="w-4 h-4" />
+              </Link>
+            </motion.div>
+          </div>
+
+          <div className="relative">
+            <Marquee
+              items={ebooks}
+              duration={Math.max(60, Math.round(ebooks.length * 8.5))}
+              gap={28}
+              fadeFrom="from-[#0c1a33]"
+              renderItem={(eb) => (
+                <CoverCard dark to={`/livros-e-ebooks/ebook/${eb.id}`} cover={eb.cover_url} title={eb.title} more={t('common.readMore')} />
+              )}
+            />
+          </div>
+        </section>
+      )}
+
       {/* GALERIA */}
-      <section className="py-12 md:py-16">
+      <section className="py-16 md:py-24">
         <div className="max-w-6xl mx-auto px-5 md:px-6">
-          <motion.div {...fadeUp} className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-[11px] font-bold tracking-[0.18em] text-primary uppercase">{t('home.gallery.eyebrow')}</span>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mt-3">{t('home.gallery.title')}</h2>
+          <motion.div {...fadeUp} className="max-w-2xl mb-10 md:mb-12">
+            <span className={`${EYEBROW} text-[#a5823a]`}>{t('home.gallery.eyebrow')}</span>
+            <h2 className={`${SERIF} text-4xl md:text-5xl font-medium tracking-tight mt-3`}>{t('home.gallery.title')}</h2>
           </motion.div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5">
+          <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[150px] md:auto-rows-[210px] gap-3 md:gap-4">
             {GALLERY.map((g, i) => (
               <motion.div
                 key={g.src}
-                initial={{ opacity: 0, scale: 0.96 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.5, delay: (i % 3) * 0.08 }}
-                className="group relative aspect-square rounded-2xl overflow-hidden bg-secondary shadow-md ring-1 ring-border/40"
+                className={`group relative rounded-2xl md:rounded-3xl overflow-hidden bg-[#14274a] shadow-[0_22px_45px_-28px_rgba(12,26,51,0.7)] ${
+                  i === 0 || i === 3 ? 'col-span-2 row-span-2' : ''
+                }`}
               >
                 <img
                   src={g.src}
                   alt={g.label}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                  <span className="text-white text-xs md:text-sm font-semibold tracking-wide">{g.label}</span>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0c1a33]/85 via-[#0c1a33]/10 to-transparent flex items-end p-4 md:p-5">
+                  <span className="text-white text-sm md:text-base font-semibold tracking-wide">{g.label}</span>
                 </div>
               </motion.div>
             ))}
@@ -469,27 +466,26 @@ const Home = () => {
       </section>
 
       {/* QUOTE */}
-      <section className="py-12 md:py-16 border-y border-border/40 bg-secondary/30">
-        <motion.div {...fadeUp} className="max-w-3xl mx-auto px-5 md:px-6 text-center">
-          <Quote className="w-10 h-10 text-primary/40 mx-auto mb-6" />
-          <p className="font-serif italic text-2xl md:text-3xl lg:text-4xl leading-snug text-foreground">
-            "{t('home.quote.text')}"
+      <section className="relative py-20 md:py-28 bg-[#14274a] text-white overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_50%_0%,rgba(217,184,114,0.16),transparent_65%)]" />
+        <motion.div {...fadeUp} className="relative max-w-4xl mx-auto px-5 md:px-6 text-center">
+          <Quote className="w-12 h-12 text-[#d9b872] mx-auto mb-8" />
+          <p className={`${SERIF} italic text-3xl md:text-5xl leading-[1.25] text-white`}>
+            “{t('home.quote.text')}”
           </p>
-          <p className="mt-8 text-xs font-bold tracking-[0.2em] text-muted-foreground uppercase">
-            {t('home.quote.author')}
-          </p>
+          <p className={`mt-10 ${EYEBROW} text-[#e2c88a]`}>{t('home.quote.author')}</p>
         </motion.div>
       </section>
 
       {/* ARTIGOS */}
-      <section id="artigos" className="py-12 md:py-16">
+      <section id="artigos" className="py-16 md:py-24">
         <div className="max-w-6xl mx-auto px-5 md:px-6">
-          <motion.div {...fadeUp} className="flex items-end justify-between flex-wrap gap-4 mb-10">
+          <motion.div {...fadeUp} className="flex items-end justify-between flex-wrap gap-4 mb-10 md:mb-12">
             <div>
-              <span className="text-[11px] font-bold tracking-[0.18em] text-primary uppercase">{t('home.articles.eyebrow')}</span>
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight mt-2">{t('home.articles.title')}</h2>
+              <span className={`${EYEBROW} text-[#a5823a]`}>{t('home.articles.eyebrow')}</span>
+              <h2 className={`${SERIF} text-4xl md:text-5xl font-medium tracking-tight mt-3`}>{t('home.articles.title')}</h2>
             </div>
-            <Link to="/artigos" className="text-sm font-semibold text-primary hover:underline inline-flex items-center gap-1">
+            <Link to="/artigos" className="text-sm font-semibold text-[#14274a] inline-flex items-center gap-2 hover:gap-3 transition-all">
               {t('common.viewAll')} <ArrowRight className="w-4 h-4" />
             </Link>
           </motion.div>
@@ -502,23 +498,24 @@ const Home = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="group rounded-3xl overflow-hidden bg-gradient-to-br from-background to-secondary/40 border border-border/60 ring-1 ring-border/40 shadow-sm hover:shadow-lg transition-all"
+                className="group rounded-3xl overflow-hidden bg-white ring-1 ring-[#0c1a33]/5 shadow-[0_24px_50px_-32px_rgba(12,26,51,0.55)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_34px_70px_-30px_rgba(12,26,51,0.7)]"
               >
                 <Link to={`/artigos/${art.slug}`} className="block">
-                  <div className="aspect-[16/10] overflow-hidden bg-muted">
+                  <div className="relative aspect-[16/11] overflow-hidden bg-[#14274a]">
                     <img
                       src={getArticleImage(art.slug)}
                       alt={art.title}
                       loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0c1a33]/35 to-transparent" />
                   </div>
-                  <div className="p-5">
-                    <h3 className="text-lg font-bold tracking-tight leading-snug group-hover:text-primary transition-colors">
+                  <div className="p-6 md:p-7">
+                    <h3 className={`${SERIF} text-2xl font-medium tracking-tight leading-snug`}>
                       {t(`articleTitles.${art.slug}`, { defaultValue: art.title })}
                     </h3>
-                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed line-clamp-2">{t(`articleExcerpts.${art.slug}`, { defaultValue: art.excerpt })}</p>
-                    <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary group-hover:gap-2 transition-all">
+                    <p className="mt-3 text-base text-[#0c1a33]/65 leading-relaxed line-clamp-3">{t(`articleExcerpts.${art.slug}`, { defaultValue: art.excerpt })}</p>
+                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#a5823a] group-hover:gap-3 transition-all">
                       {t('common.readArticle')} <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
@@ -530,30 +527,34 @@ const Home = () => {
       </section>
 
       {/* CONTATO */}
-      <section id="contato" className="py-12 md:py-16 bg-secondary/30 border-t border-border/40">
-        <motion.div {...fadeUp} className="max-w-3xl mx-auto px-5 md:px-6 text-center">
-          <span className="text-[11px] font-bold tracking-[0.18em] text-primary uppercase">{t('home.contact.eyebrow')}</span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mt-3 leading-tight">
-            {t('home.contact.titleStart')}<span className="italic font-serif text-primary">{t('home.contact.titleAccent')}</span>
-          </h2>
-          <p className="text-muted-foreground mt-5 leading-relaxed text-base md:text-lg">
-            {t('home.contact.desc')}
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
-            <a
-              href="mailto:contato@maurokwitko.com.br"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors"
-            >
-              <Mail className="w-4 h-4" /> {t('home.contact.email')}
-            </a>
-            <a
-              href="https://wa.me/5551926345354?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es..."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-success text-success-foreground text-sm font-semibold hover:bg-success/90 transition-colors"
-            >
-              <MessageCircle className="w-4 h-4" /> {t('home.contact.whatsapp')}
-            </a>
+      <section id="contato" className="px-4 md:px-6 pb-16 md:pb-24">
+        <motion.div
+          {...fadeUp}
+          className="relative max-w-6xl mx-auto overflow-hidden rounded-[2rem] md:rounded-[2.5rem] bg-[#0c1a33] text-white text-center px-6 py-14 md:py-20"
+        >
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_90%_at_50%_100%,rgba(217,184,114,0.22),transparent_65%)]" />
+          <div className="relative max-w-2xl mx-auto">
+            <span className={`${EYEBROW} text-[#e2c88a]`}>{t('home.contact.eyebrow')}</span>
+            <h2 className={`${SERIF} text-5xl md:text-6xl font-medium tracking-tight mt-4 leading-tight`}>
+              {t('home.contact.titleStart')}<span className="italic text-[#e2c88a]">{t('home.contact.titleAccent')}</span>
+            </h2>
+            <p className="text-white/70 mt-5 leading-relaxed text-lg">{t('home.contact.desc')}</p>
+            <div className="flex flex-wrap items-center justify-center gap-3 mt-9">
+              <a
+                href="https://wa.me/5551926345354?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es..."
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${GOLD_BTN} px-7 py-3.5 text-sm`}
+              >
+                <MessageCircle className="w-4 h-4" /> {t('home.contact.whatsapp')}
+              </a>
+              <a
+                href="mailto:contato@maurokwitko.com.br"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-white/25 text-white text-sm font-semibold hover:bg-white/10 transition-colors"
+              >
+                <Mail className="w-4 h-4" /> {t('home.contact.email')}
+              </a>
+            </div>
           </div>
         </motion.div>
       </section>

@@ -34,7 +34,7 @@ const NatalBanner = () => {
   return (
     <section
       aria-label={t('natal.aria', { defaultValue: 'Campanha de Natal' })}
-      className="relative px-4 md:px-6 pt-24 md:pt-32"
+      className="relative px-4 md:px-6 pt-24 md:pt-32 pb-8 md:pb-12"
     >
       <div className="max-w-7xl mx-auto">
         <div className="relative overflow-hidden rounded-[2rem] bg-[#0b2a1f] text-white shadow-2xl ring-1 ring-amber-300/30">
